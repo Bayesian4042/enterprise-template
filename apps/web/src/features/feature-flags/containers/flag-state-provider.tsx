@@ -1,8 +1,8 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import type { FlagStates } from '@repo/flags';
 import { FlagProvider } from '@repo/flags/react';
-import type { ReactNode } from 'react';
 import { useFeatureFlags } from '@/features/feature-flags/hooks/use-feature-flags';
 
 export function FlagStateProvider({ children }: { children: ReactNode }) {

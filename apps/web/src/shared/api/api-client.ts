@@ -1,6 +1,6 @@
-import { client } from '@repo/api-client';
+import { configureClient } from '@repo/api-client';
 
-client.setConfig({
+configureClient({
   baseUrl: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000',
   credentials: 'include',
 });

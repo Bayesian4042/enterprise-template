@@ -1,4 +1,4 @@
-import type { Role } from '@/shared/auth/role';
+import type { Role } from '@repo/authz/roles';
 
 export interface User {
   id: string;

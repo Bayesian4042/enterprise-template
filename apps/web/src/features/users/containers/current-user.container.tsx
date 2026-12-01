@@ -1,9 +1,9 @@
 'use client';
 
-import { RequestError } from '@/shared/api/request';
-import { RequestStatus } from '@/shared/components/request-status';
 import { UserCard } from '@/features/users/components/user-card';
 import { useCurrentUser } from '@/features/users/hooks/use-current-user';
+import { RequestError } from '@/shared/api/request';
+import { RequestStatus } from '@/shared/components/request-status';
 
 export function CurrentUserContainer() {
   const { data: user, error, isPending } = useCurrentUser();

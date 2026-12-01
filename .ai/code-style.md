@@ -4,7 +4,7 @@ How code looks. The same rules apply to the server and the web app.
 
 ## Quality
 
-- **Keep the code pristine** — Minimal, concise, and modular. No comment that restates the code. A comment stays only for a constraint or a contract the names cannot carry, such as a DTO field the OpenAPI plugin publishes.
+- **Keep the code pristine** — Minimal, concise, and modular. No comment that restates the code. A comment stays only for a constraint or a contract the names cannot carry, such as a Zod field description published into OpenAPI.
 
 ## Formatting
 
@@ -54,7 +54,7 @@ export function UserCard({ user }: { user: User }) {
 
 ## Contract types
 
-The Nest server owns the HTTP shapes. Classes in `*.dto.ts` are written into `apps/server/openapi.json` by the Swagger CLI plugin, and `pnpm openapi:generate` turns that file into the fetch client and TanStack Query options in `@repo/api-client`. The web app imports those types only in a feature's `api/` folder and maps them to a feature type before a hook, container, or component sees them. The server does not import `@repo/api-client`.
+The Nest server owns the HTTP shapes. Zod schemas in `*.dto.ts` (via `createZodDto` and `@ZodResponse`) are written into `apps/server/openapi.json`, and `pnpm openapi:generate` turns that file into the Orval fetch client in `@repo/api-client`. The web app imports those types only in a feature's `api/` folder and maps them to a feature type before a hook, container, or component sees them. The server does not import `@repo/api-client`.
 
 ```ts
 import type { UserDto } from '@repo/api-client';

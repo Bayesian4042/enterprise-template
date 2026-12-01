@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/health/live": {
+    "/api/health/live": {
       "get": {
         "operationId": "Health_live",
         "parameters": [],
@@ -91,7 +91,7 @@
         ]
       }
     },
-    "/health/ready": {
+    "/api/health/ready": {
       "get": {
         "operationId": "Health_ready",
         "parameters": [],
@@ -181,7 +181,7 @@
         ]
       }
     },
-    "/users": {
+    "/api/users": {
       "get": {
         "operationId": "Users_list",
         "parameters": [],
@@ -205,7 +205,7 @@
         ]
       }
     },
-    "/users/me": {
+    "/api/users/me": {
       "get": {
         "operationId": "Users_me",
         "parameters": [],
@@ -226,7 +226,7 @@
         ]
       }
     },
-    "/users/{id}": {
+    "/api/users/{id}": {
       "get": {
         "operationId": "Users_findOne",
         "parameters": [
@@ -235,6 +235,7 @@
             "required": true,
             "in": "path",
             "schema": {
+              "minLength": 1,
               "type": "string"
             }
           }
@@ -256,7 +257,7 @@
         ]
       }
     },
-    "/feature-flags": {
+    "/api/feature-flags": {
       "get": {
         "operationId": "FeatureFlags_list",
         "parameters": [],
@@ -280,7 +281,7 @@
         ]
       }
     },
-    "/feature-flags/{key}": {
+    "/api/feature-flags/{key}": {
       "patch": {
         "operationId": "FeatureFlags_update",
         "parameters": [
@@ -289,6 +290,7 @@
             "required": true,
             "in": "path",
             "schema": {
+              "minLength": 1,
               "type": "string"
             }
           }
@@ -432,6 +434,18 @@
           "details"
         ]
       },
+      "UpdateFeatureFlagDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the flag is on."
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
       "UserDto": {
         "type": "object",
         "properties": {
@@ -448,12 +462,12 @@
             "description": "Email address."
           },
           "role": {
-            "description": "`admin` or `user`.",
+            "type": "string",
             "enum": [
               "admin",
               "user"
             ],
-            "type": "string"
+            "description": "`admin` or `user`."
           },
           "emailVerified": {
             "type": "boolean",
@@ -466,7 +480,8 @@
           "email",
           "role",
           "emailVerified"
-        ]
+        ],
+        "additionalProperties": false
       },
       "FeatureFlagDto": {
         "type": "object",
@@ -476,14 +491,14 @@
             "description": "Stable flag key, such as `ops_maintenance`."
           },
           "type": {
-            "description": "`release`, `experiment`, `ops`, or `permission`.",
+            "type": "string",
             "enum": [
-              "permission",
               "release",
               "experiment",
-              "ops"
+              "ops",
+              "permission"
             ],
-            "type": "string"
+            "description": "`release`, `experiment`, `ops`, or `permission`."
           },
           "description": {
             "type": "string",
@@ -494,11 +509,11 @@
             "description": "Team that owns the flag."
           },
           "apps": {
-            "description": "Apps that read this flag.",
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Apps that read this flag."
           },
           "enabled": {
             "type": "boolean",
@@ -509,14 +524,14 @@
             "description": "Whether an admin can change this flag. Environment flags cannot."
           },
           "expectedRemovalDate": {
+            "description": "Day the flag should be removed. Null for a permanent flag.",
             "type": "string",
-            "nullable": true,
-            "description": "Day the flag should be removed. Null for a permanent flag."
+            "nullable": true
           },
           "updatedAt": {
+            "description": "When the state was last saved. Null until the first change.",
             "type": "string",
-            "nullable": true,
-            "description": "When the state was last saved. Null until the first change."
+            "nullable": true
           }
         },
         "required": [
@@ -529,19 +544,8 @@
           "adjustable",
           "expectedRemovalDate",
           "updatedAt"
-        ]
-      },
-      "UpdateFeatureFlagDto": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "type": "boolean",
-            "description": "Whether the flag is on."
-          }
-        },
-        "required": [
-          "enabled"
-        ]
+        ],
+        "additionalProperties": false
       }
     }
   }

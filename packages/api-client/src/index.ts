@@ -1,20 +1,7 @@
-export { client } from './generated/client.gen.js';
+export { configureClient } from './custom-fetch.js';
 export {
   featureFlagsList,
   featureFlagsUpdate,
-  usersFindOne,
-  usersList,
-  usersMe,
-  type FeatureFlagDto,
-  type UserDto,
-} from './generated/index.js';
-export {
-  featureFlagsListOptions,
-  featureFlagsListQueryKey,
-  usersFindOneOptions,
-  usersFindOneQueryKey,
-  usersListOptions,
-  usersListQueryKey,
-  usersMeOptions,
-  usersMeQueryKey,
-} from './generated/@tanstack/react-query.gen.js';
+} from './generated/feature-flags/feature-flags.js';
+export type { FeatureFlagDto, UserDto } from './generated/model/index.js';
+export { usersFindOne, usersList, usersMe } from './generated/users/users.js';

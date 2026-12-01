@@ -1,7 +1,7 @@
 import '@repo/ui/styles.css';
 import '@/app/globals.css';
-import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
+import type { Metadata } from 'next';
 import { QueryProvider } from '@/shared/providers/query-provider';
 
 export const metadata: Metadata = {

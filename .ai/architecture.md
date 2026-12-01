@@ -24,9 +24,7 @@ src/
 │   │   ├── auth-user.ts        # AuthUser: the signed-in caller on each request
 │   │   ├── decorators/         # @Public(), @CurrentUser(), @CheckPolicies()
 │   │   ├── guards/             # AuthGuard (session), PoliciesGuard (CASL)
-│   │   ├── policies/           # AbilityFactory: every permission in one place
-│   │   └── roles/              # Role type and ROLES list; the only part domain code may import
-│   ├── config/                 # env.ts validates the environment; configuration.ts is the AppConfig the app reads
+│   │   └── policies/           # AbilityFactory wraps @repo/authz defineAbility
 │   ├── database/               # PrismaModule, PrismaService
 │   ├── logging/                # Pino root logger, request logging with request ids, Nest logger adapter
 │   ├── security/               # Global rate limit (ThrottlerGuard), CSRF origin check
@@ -43,13 +41,16 @@ src/
 │       │   ├── audit.decorator.ts       # @Audit('action', { target, targetParam })
 │       │   └── audit.interceptor.ts     # Records @Audit routes with actor and success/failure
 │       └── listeners/audit.listener.ts  # Handles `audit.recorded`: logs it and saves it
+├── config/                     # Overall app settings. Not a shared tool and not a business module
+│   ├── env.ts                  # Validates every environment variable
+│   └── configuration.ts        # AppConfig the app reads: app, database, auth
 ├── health/                     # Process probes. Not a business module, and nothing else imports it
 │   ├── health.module.ts
-│   └── health.controller.ts    # GET /health/live and GET /health/ready
+│   └── health.controller.ts    # GET /api/health/live and GET /api/health/ready
 ├── openapi/                    # How the OpenAPI document is shaped. Not a second app
 │   └── create-document.ts      # Title, version and operation ids
 ├── app.module.ts               # Root module: imports shared, health and business modules
-└── main.ts                     # Starts Nest. `--openapi` writes openapi.json and exits
+└── main.ts                     # Starts Nest. Every Nest route uses the /api prefix. `--openapi` writes openapi.json and exits
 
 test/                           # One folder per kind of test
 ├── unit/                       # Mirrors src/ folder for folder
@@ -81,8 +82,8 @@ test/                           # One folder per kind of test
 ## Layers
 
 - **Add a layer when it has work to do** — Every module has `services/` and `controllers/`. Add `domain/` when there are real rules (state changes, money, limits) and `infrastructure/` when there is something to wrap.
-- **Dependencies point inward** — `controllers` call the service; the service calls use cases; use cases use `domain` and the module's repository. `domain` depends on nothing outside itself except `shared/auth/roles`.
-- **Domain code is plain TypeScript** — No Nest, Prisma, Better Auth or CASL. Oxlint fails the build if a file in `domain/` imports them, or imports from `services`, `infrastructure`, `controllers` or the rest of `shared`.
+- **Dependencies point inward** — `controllers` call the service; the service calls use cases; use cases use `domain` and the module's repository. `domain` depends on nothing outside itself except `@repo/authz/roles`.
+- **Domain code is plain TypeScript** — No Nest, Prisma, Better Auth or CASL. Roles may come from `@repo/authz/roles`. Oxlint fails the build if a file in `domain/` imports frameworks, or imports from `services`, `infrastructure`, `controllers` or `shared`.
 - **One service per module, one use case per action** — `UsersService` is the entry point; each of its methods calls one use case, like `GetUserUseCase` with a single `execute` method. The logic lives in the use case, so the service stays a list of what the module can do.
 - **Use cases don't call each other through the service** — If two use cases share steps, move the shared part into `domain/` or a helper beside them.
 - **Controllers stay thin** — Read the input and the current user, call one service method, return its result. No business rules.
@@ -90,29 +91,33 @@ test/                           # One folder per kind of test
 
 ## Shared
 
-- **Shared is one folder per tool** — `auth`, `config`, `database`, `logging`, `security`, `audit`. Code moves in only when every module needs it, never "in case". A tool with real work uses the same layers as a business module. Audit does.
+- **Shared is one folder per tool** — `auth`, `database`, `logging`, `security`, `audit`. Code moves in only when every module needs it, never "in case". A tool with real work uses the same layers as a business module. Audit does.
 - **No business rules in shared** — If it has behaviour for one business area, it belongs in that module.
-- **Configuration is validated at startup** — `shared/config/env.ts` checks every environment variable and lists every problem. `configuration.ts` turns that into `AppConfig`, grouped as `app`, `database` and `auth`. `AppModule` registers it, because modules inject `ConfigService` while the app is being constructed. Read `config.get('auth', { infer: true })`, never `process.env`.
 - **Database access goes through `PrismaService`** — The only place a Prisma Client is created. Repositories inject it.
+
+## Configuration
+
+- **Config sits beside the app** — `src/config/` is overall process settings, like `health/` and `openapi/`. It is not a shared tool and not a business module.
+- **Configuration is validated at startup** — `config/env.ts` checks every environment variable and lists every problem. `configuration.ts` turns that into `AppConfig`, grouped as `app`, `database` and `auth`. `AppModule` registers it, because modules inject `ConfigService` while the app is being constructed. Read `config.get('auth', { infer: true })`, never `process.env`.
 
 ## Feature flags
 
 - **The catalog lives in `@repo/flags`** — Every flag is defined once, with its key, type (`release`, `experiment`, `ops`, `permission`), owner, the apps that read it, and the day a release or experiment flag should come out. Callers use the TypeScript name, so a typo or a removed flag fails the build.
-- **The on/off state lives here** — `featureFlag` stores `enabled`. No row means off. `GET /feature-flags` returns the catalog with that state for any signed-in user. `PATCH /feature-flags/:key` is for admins and is audited as `feature_flags.updated`.
+- **The on/off state lives here** — `featureFlag` stores `enabled`. No row means off. `GET /api/feature-flags` returns the catalog with that state for any signed-in user. `PATCH /api/feature-flags/:key` is for admins and is audited as `feature_flags.updated`.
 - **Each app evaluates for itself** — `isEnabled` reads a state map and fails closed. The web app loads the map and calls `useFlag`. Other modules call `FeatureFlagsService.isEnabled`.
 - **An environment flag is not stored** — A definition that lists `environments` is on only in those environments. `isEnabledForEnv` answers it. The admin page shows it and cannot change it. `DEV_EMAIL_PASSWORD` is on in `development` only.
 
 ## Health
 
 - **Probes sit beside the app** — `src/health/` is an entry point, like `openapi/`. It is not a business module, and no other module imports it.
-- **Both routes are public** — `GET /health/live` answers while the process is up and returns 503 during shutdown. `GET /health/ready` pings the database with Terminus and returns 503 when it does not.
+- **Both routes are public** — `GET /api/health/live` answers while the process is up and returns 503 during shutdown. `GET /api/health/ready` pings the database with Terminus and returns 503 when it does not.
 
 ## Authentication and permissions
 
 - **Better Auth answers "who is this?"** — Sign-in is Microsoft Entra ID under `/api/auth/*`. It stores users, sessions and accounts through Prisma. Email and password sign-in exists only when `NODE_ENV` is `development`, so a tester can create an account without Entra. Test and production leave it off.
 - **Every route needs a session by default** — `AuthGuard` is global. Mark open routes with `@Public()`. Read the caller with `@CurrentUser()`.
-- **CASL answers "may they do this?"** — Every permission is declared in `shared/auth/policies/ability.factory.ts`, so one file shows who can do what.
-- **Auth code goes in the folder for its kind** — New decorators in `decorators/`, guards in `guards/`, permission rules in `policies/`, role changes in `roles/`.
+- **CASL answers "may they do this?"** — Every permission is declared in `@repo/authz` (`defineAbility`). The server wraps it in `AbilityFactory`; the web app may use the same rules for UI. The API remains the authority.
+- **Auth code goes in the folder for its kind** — New decorators in `decorators/`, guards in `guards/`, Nest ability wiring in `policies/`. Roles and ability rules live in `@repo/authz`.
 - **Check type-level permissions on the route** — `@CheckPolicies((ability) => ability.can('manage', 'User'))` when the rule doesn't depend on a record.
 - **Check record-level permissions in the use case** — `ability.can('read', subject('User', { id }))`, before loading the record, so a 404 never reveals that someone else's data exists.
 - **Roles come from the server, never the client** — `role` is not accepted at sign-up. Change it through the Better Auth admin plugin (`/api/auth/admin/*`), which only `admin` users may call.
@@ -133,8 +138,8 @@ test/                           # One folder per kind of test
 ## Request security
 
 - **The order in `main.ts` matters** — Request logging, then helmet and CORS, then Better Auth, then the CSRF origin check, body parsers and validation. Better Auth must stay before the body parsers.
-- **Validate every input with a DTO** — The global `ValidationPipe` strips unknown properties and rejects requests that send them. Use `class-validator` decorators on request DTOs.
-- **Rate limits are on by default** — `ThrottlerGuard` covers Nest routes and Better Auth covers `/api/auth/*`, with stricter limits on sign-in, sign-up, password reset and 2FA. Opt a route out with `@SkipThrottle()` only for probes.
+- **Validate every input with a DTO** — The global `ZodValidationPipe` parses bodies, params and query with Zod DTOs from `createZodDto`, and rejects values that do not match. Use `strictSchemaDeclaration` so every Nest input parameter is a Zod DTO.
+- **Rate limits are on by default** — `ThrottlerGuard` covers Nest routes and Better Auth covers `/api/auth/*`, with stricter limits on sign-in, sign-up, password reset and 2FA. Each health probe allows 2 requests a minute per address.
 - **Cookie-authenticated writes must come from a trusted origin** — `originCheck` rejects POST, PUT, PATCH and DELETE requests with cookies whose `Origin` is not in `TRUSTED_ORIGINS`.
 - **Set `TRUSTED_PROXIES` behind a load balancer** — Without it, every request appears to come from the proxy, and per-IP rate limits and session IPs are wrong.
 - **Never log secrets** — The logger redacts `authorization`, `cookie`, `set-cookie` and password, token and secret fields. Don't work around it by logging raw requests.

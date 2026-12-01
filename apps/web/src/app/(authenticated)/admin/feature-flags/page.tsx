@@ -13,6 +13,7 @@ export default function FeatureFlagsPage() {
           {summary}
         </p>
       </div>
+
       <FeatureFlagAdminContainer />
     </main>
   );

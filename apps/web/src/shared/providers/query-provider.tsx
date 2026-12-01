@@ -1,8 +1,8 @@
 'use client';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RequestError } from '@/shared/api/request';
 import { useState, type ReactNode } from 'react';
+import { RequestError } from '@/shared/api/request';
 
 function createQueryClient() {
   return new QueryClient({

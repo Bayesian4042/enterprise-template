@@ -12,7 +12,6 @@ const AUDITED_PATHS = [
   '/admin/',
 ];
 
-/** Publishes Better Auth activity as audit events: `/callback/microsoft` becomes `auth.callback.microsoft`. */
 export function createAuditHooks(audit: AuditService) {
   return {
     hooks: {

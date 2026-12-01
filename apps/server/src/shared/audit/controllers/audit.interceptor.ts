@@ -7,13 +7,13 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { catchError, Observable, tap, throwError } from 'rxjs';
-import type { AuthenticatedRequest } from '@/shared/auth/auth-user.js';
 import {
   AUDIT_METADATA,
   type AuditMetadata,
 } from '@/shared/audit/controllers/audit.decorator.js';
 import type { AuditOutcome } from '@/shared/audit/domain/audit-event.js';
 import { AuditService } from '@/shared/audit/services/audit.service.js';
+import type { AuthenticatedRequest } from '@/shared/auth/auth-user.js';
 
 @Injectable()
 export class AuditInterceptor implements NestInterceptor {

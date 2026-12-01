@@ -77,7 +77,10 @@
                 "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
               },
               {
-                "group": ["@/features/*/components/**", "@/features/*/containers/**"],
+                "group": [
+                  "@/features/*/components/**",
+                  "@/features/*/containers/**"
+                ],
                 "message": "The API call maps the contract and returns the feature model. No UI. See .ai/code-style.md."
               }
             ]
@@ -97,7 +100,10 @@
                 "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
               },
               {
-                "group": ["@/features/*/components/**", "@/features/*/containers/**"],
+                "group": [
+                  "@/features/*/components/**",
+                  "@/features/*/containers/**"
+                ],
                 "message": "Hooks hold data logic only, no UI. See .ai/web-architecture.md."
               },
               {

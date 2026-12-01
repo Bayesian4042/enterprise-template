@@ -1,17 +1,19 @@
 {
   "name": "web",
   "version": "1.0.0",
-  "type": "module",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev --port 3001",
     "build": "next build",
-    "start": "next start",
+    "check-types": "next typegen && tsc --noEmit",
+    "dev": "next dev --port 3001",
     "lint": "oxlint --max-warnings 0",
-    "check-types": "next typegen && tsc --noEmit"
+    "react-doctor": "react-doctor",
+    "start": "next start"
   },
   "dependencies": {
     "@repo/api-client": "workspace:*",
+    "@repo/authz": "workspace:*",
     "@repo/flags": "workspace:*",
     "@repo/ui": "workspace:*",
     "@tanstack/react-query": "5.108.4",
@@ -31,6 +33,7 @@
     "@types/react-dom": "19.3.0",
     "oxlint": "1.95.0",
     "postcss": "8.5.32",
+    "react-doctor": "0.9.23",
     "tailwindcss": "4.3.3",
     "typescript": "7.0.2"
   }

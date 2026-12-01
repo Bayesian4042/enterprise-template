@@ -2,7 +2,6 @@ export const AUDIT_EVENT = 'audit.recorded';
 
 export type AuditOutcome = 'success' | 'failure';
 
-/** What a caller records. Request details are filled in when the entry is recorded. */
 export interface AuditEntry {
   /** Dotted name of what happened, e.g. `users.role_changed` or `auth.callback.microsoft`. */
   action: string;

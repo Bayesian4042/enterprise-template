@@ -1,13 +1,11 @@
+import { queryOptions } from '@tanstack/react-query';
 import {
   featureFlagsList,
   featureFlagsUpdate,
   type FeatureFlagDto,
 } from '@repo/api-client';
-import { queryOptions } from '@tanstack/react-query';
-
-import { request } from '@/shared/api/request';
 import type { FeatureFlag } from '@/features/feature-flags/model/feature-flag';
-
+import { request } from '@/shared/api/request';
 import '@/shared/api/api-client';
 
 const flagTypes = ['release', 'experiment', 'ops', 'permission'] as const;
@@ -54,27 +52,16 @@ export const featureFlagQueries = {
       queryKey: featureFlagKeys.list(),
       queryFn: ({ signal }) =>
         request(async () => {
-          const { data } = await featureFlagsList({
-            signal,
-            throwOnError: true,
-          });
+          const data = await featureFlagsList({ signal });
 
-          return (data ?? []).map(toFeatureFlag);
+          return data.map(toFeatureFlag);
         }),
     }),
 };
 
 export function updateFeatureFlag(key: string, enabled: boolean) {
   return request(async () => {
-    const { data } = await featureFlagsUpdate({
-      path: { key },
-      body: { enabled },
-      throwOnError: true,
-    });
-
-    if (!data) {
-      throw new Error('Empty response');
-    }
+    const data = await featureFlagsUpdate(key, { enabled });
 
     return toFeatureFlag(data);
   });

@@ -1,7 +1,7 @@
 import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createPrismaClient, PrismaClient } from '@repo/database';
-import type { AppConfig } from '@/shared/config/configuration.js';
+import type { AppConfig } from '@/config/configuration.js';
 
 /**
  * The only place in this service that creates a Prisma Client.

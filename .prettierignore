@@ -8,5 +8,6 @@ coverage
 pnpm-lock.yaml
 **/src/generated
 **/next-env.d.ts
+**/openapi.json
 .ai/backend-server/prisma
 .ai/backend/prisma

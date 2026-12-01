@@ -4,8 +4,19 @@
   "trailingComma": "all",
   "singleAttributePerLine": true,
   "plugins": [
+    "prettier-plugin-packagejson",
+    "@ianvs/prettier-plugin-sort-imports",
     "prettier-plugin-tailwindcss",
     "./prettier/jsx-curly-newline.mjs"
   ],
+  "importOrder": [
+    "<BUILTIN_MODULES>",
+    "<THIRD_PARTY_MODULES>",
+    "^@repo/(.*)$",
+    "^@/(.*)$",
+    "^[.]"
+  ],
+  "importOrderParserPlugins": ["typescript", "jsx", "decorators-legacy"],
+  "importOrderTypeScriptVersion": "5.0.0",
   "tailwindStylesheet": "./packages/tailwind-config/shared-styles.css"
 }

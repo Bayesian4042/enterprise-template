@@ -2,8 +2,8 @@ import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { User } from '@/modules/users/domain/user.js';
 import { UserRepository } from '@/modules/users/infrastructure/user.repository.js';
 import { GetUserUseCase } from '@/modules/users/services/use-cases/get-user.use-case.js';
-import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 import type { AuthUser } from '@/shared/auth/auth-user.js';
+import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 
 const member: AuthUser = {
   id: 'u1',

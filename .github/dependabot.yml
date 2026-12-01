@@ -9,7 +9,7 @@ updates:
       default-days: 3
     groups:
       non-major:
-        patterns: ["*"]
+        patterns: ['*']
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions

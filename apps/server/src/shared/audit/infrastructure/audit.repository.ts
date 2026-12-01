@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@repo/database';
-import { PrismaService } from '@/shared/database/prisma.service.js';
 import type { AuditEvent } from '@/shared/audit/domain/audit-event.js';
+import { PrismaService } from '@/shared/database/prisma.service.js';
 
 @Injectable()
 export class AuditRepository {

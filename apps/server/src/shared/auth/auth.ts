@@ -1,9 +1,9 @@
-import type { PrismaClient } from '@repo/database';
-import { isEnabledForEnv } from '@repo/flags';
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { admin, twoFactor } from 'better-auth/plugins';
-import type { AppConfig } from '@/shared/config/configuration.js';
+import type { PrismaClient } from '@repo/database';
+import { isEnabledForEnv } from '@repo/flags';
+import type { AppConfig } from '@/config/configuration.js';
 import type { AuditService } from '@/shared/audit/services/audit.service.js';
 
 export const AUTH = Symbol('Auth');

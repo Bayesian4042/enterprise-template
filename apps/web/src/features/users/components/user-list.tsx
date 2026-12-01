@@ -1,5 +1,5 @@
-import type { User } from '@/features/users/model/user';
 import { UserCard } from '@/features/users/components/user-card';
+import type { User } from '@/features/users/model/user';
 
 export function UserList({ users }: { users: User[] }) {
   if (users.length === 0) {

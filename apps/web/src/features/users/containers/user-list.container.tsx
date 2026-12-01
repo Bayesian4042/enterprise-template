@@ -1,9 +1,9 @@
 'use client';
 
-import { RequestError } from '@/shared/api/request';
-import { RequestStatus } from '@/shared/components/request-status';
 import { UserList } from '@/features/users/components/user-list';
 import { useUsers } from '@/features/users/hooks/use-users';
+import { RequestError } from '@/shared/api/request';
+import { RequestStatus } from '@/shared/components/request-status';
 
 export function UserListContainer() {
   const { data: users, error, isPending } = useUsers();

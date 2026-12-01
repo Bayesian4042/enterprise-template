@@ -4,12 +4,14 @@ import {
   HealthCheckService,
   PrismaHealthIndicator,
 } from '@nestjs/terminus';
-import { SkipThrottle } from '@nestjs/throttler';
+import { Throttle } from '@nestjs/throttler';
 import { Public } from '@/shared/auth/decorators/public.decorator.js';
 import { PrismaService } from '@/shared/database/prisma.service.js';
 
+const PROBE_LIMIT = { limit: 2, ttl: 60_000 };
+
 @Public()
-@SkipThrottle()
+@Throttle({ short: PROBE_LIMIT, long: PROBE_LIMIT })
 @Controller('health')
 export class HealthController {
   constructor(

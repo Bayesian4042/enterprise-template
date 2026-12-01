@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import type { Role } from '@/shared/auth/roles/role.js';
+import type { Role } from '@repo/authz/roles';
 
 export interface AuthUser {
   id: string;

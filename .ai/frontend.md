@@ -2,6 +2,10 @@
 
 How the Next.js app is organised, and how a page decides whether the caller is signed in.
 
+## React Doctor
+
+- **Web-only skill** — The agent playbook lives in [`.ai/frontend-web/react-doctor/`](frontend-web/react-doctor/SKILL.md). Cursor loads it through `.cursor/skills/react-doctor`. Run `pnpm react-doctor` after React changes in `apps/web`.
+
 ## Layout
 
 - **A feature owns its UI** — `src/features/<name>/` holds that feature's components, containers, hooks and queries. `src/shared/` is only what every feature uses, such as the API client and the auth client.
@@ -20,5 +24,5 @@ How the Next.js app is organised, and how a page decides whether the caller is s
 ## Feature flags
 
 - **Names come from `@repo/flags`** — A component calls `useFlag('OPS_MAINTENANCE')`. The string key stays in the package.
-- **The state comes from the API** — The signed-in layout loads `GET /feature-flags` once and passes it to `FlagProvider`. Until that load finishes, and whenever a flag has no row, `useFlag` is off.
+- **The state comes from the API** — The signed-in layout loads `GET /api/feature-flags` once and passes it to `FlagProvider`. Until that load finishes, and whenever a flag has no row, `useFlag` is off.
 - **Admins change flags at `/admin/feature-flags`** — The page is behind the same session gate as the rest of the app, and the API rejects the update unless the caller is an admin.

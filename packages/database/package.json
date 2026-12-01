@@ -2,23 +2,23 @@
   "name": "@repo/database",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "license": "MIT",
-  "files": [
-    "dist"
-  ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "check-types": "tsc --noEmit",
+    "db:deploy": "prisma migrate deploy",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "lint": "oxlint src --max-warnings 0"
   },

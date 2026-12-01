@@ -1,9 +1,9 @@
-import { isEnabledForEnv } from '@repo/flags';
 import type { Metadata } from 'next';
+import { isEnabledForEnv } from '@repo/flags';
 import {
   EmailPasswordSignIn,
-  MicrosoftSignIn,
   loginPageCopy,
+  MicrosoftSignIn,
 } from '@/features/auth';
 
 export const metadata: Metadata = {

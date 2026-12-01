@@ -2,25 +2,22 @@
   "name": "@repo/api-client",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "license": "MIT",
-  "files": [
-    "dist"
-  ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "check-types": "tsc --noEmit",
     "dev": "tsc --watch --preserveWatchOutput",
     "lint": "oxlint src --max-warnings 0"
-  },
-  "dependencies": {
-    "@tanstack/react-query": "5.108.4"
   },
   "devDependencies": {
     "@repo/oxlint-config": "workspace:*",

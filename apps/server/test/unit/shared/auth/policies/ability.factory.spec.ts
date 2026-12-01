@@ -1,6 +1,6 @@
-import { subject } from '@casl/ability';
-import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
+import { subject } from '@repo/authz';
 import type { AuthUser } from '@/shared/auth/auth-user.js';
+import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 
 const member: AuthUser = {
   id: 'u1',

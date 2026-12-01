@@ -5,12 +5,12 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 import type { AuthenticatedRequest } from '@/shared/auth/auth-user.js';
 import {
   CHECK_POLICIES,
   type PolicyHandler,
 } from '@/shared/auth/decorators/check-policies.decorator.js';
+import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 
 @Injectable()
 export class PoliciesGuard implements CanActivate {

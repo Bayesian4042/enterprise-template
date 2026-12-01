@@ -1,14 +1,12 @@
+import { queryOptions } from '@tanstack/react-query';
 import {
   usersFindOne,
   usersList,
   usersMe,
   type UserDto,
 } from '@repo/api-client';
-import { queryOptions } from '@tanstack/react-query';
-
-import { request } from '@/shared/api/request';
 import type { User } from '@/features/users/model/user';
-
+import { request } from '@/shared/api/request';
 import '@/shared/api/api-client';
 
 export const userKeys = {
@@ -30,9 +28,9 @@ export const usersQueries = {
       queryKey: userKeys.list(),
       queryFn: ({ signal }) =>
         request(async () => {
-          const { data } = await usersList({ signal, throwOnError: true });
+          const data = await usersList({ signal });
 
-          return (data ?? []).map(toUser);
+          return data.map(toUser);
         }),
     }),
   me: () =>
@@ -40,11 +38,7 @@ export const usersQueries = {
       queryKey: userKeys.me(),
       queryFn: ({ signal }) =>
         request(async () => {
-          const { data } = await usersMe({ signal, throwOnError: true });
-
-          if (!data) {
-            throw new Error('Empty response');
-          }
+          const data = await usersMe({ signal });
 
           return toUser(data);
         }),
@@ -54,15 +48,7 @@ export const usersQueries = {
       queryKey: userKeys.detail(id),
       queryFn: ({ signal }) =>
         request(async () => {
-          const { data } = await usersFindOne({
-            path: { id },
-            signal,
-            throwOnError: true,
-          });
-
-          if (!data) {
-            throw new Error('Empty response');
-          }
+          const data = await usersFindOne(id, { signal });
 
           return toUser(data);
         }),

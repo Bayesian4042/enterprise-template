@@ -1,14 +1,20 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
-import { AuditModule } from '@/shared/audit/audit.module.js';
-import { FeatureFlagsModule } from '@/modules/feature-flags/feature-flags.module.js';
-import { UsersModule } from '@/modules/users/users.module.js';
-import { AuthModule } from '@/shared/auth/auth.module.js';
-import { toAppConfig } from '@/shared/config/configuration.js';
-import { validateEnv } from '@/shared/config/env.js';
-import { SecurityModule } from '@/shared/security/security.module.js';
+import { createZodValidationPipe, ZodSerializerInterceptor } from 'nestjs-zod';
+import { toAppConfig } from '@/config/configuration.js';
+import { validateEnv } from '@/config/env.js';
 import { HealthModule } from '@/health/health.module.js';
+import { UsersModule } from '@/modules/users/users.module.js';
+import { AuditModule } from '@/shared/audit/audit.module.js';
+import { AuthModule } from '@/shared/auth/auth.module.js';
+import { FeatureFlagsModule } from '@/shared/feature-flags/feature-flags.module.js';
+import { SecurityModule } from '@/shared/security/security.module.js';
+
+const ZodValidationPipe = createZodValidationPipe({
+  strictSchemaDeclaration: true,
+});
 
 @Module({
   imports: [
@@ -24,6 +30,16 @@ import { HealthModule } from '@/health/health.module.js';
     HealthModule,
     UsersModule,
     FeatureFlagsModule,
+  ],
+  providers: [
+    {
+      provide: APP_PIPE,
+      useClass: ZodValidationPipe,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: ZodSerializerInterceptor,
+    },
   ],
 })
 export class AppModule {}

@@ -7,10 +7,10 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { fromNodeHeaders } from 'better-auth/node';
-import { AUTH, type Auth } from '@/shared/auth/auth.js';
+import { toRole } from '@repo/authz/roles';
 import type { AuthenticatedRequest } from '@/shared/auth/auth-user.js';
+import { AUTH, type Auth } from '@/shared/auth/auth.js';
 import { IS_PUBLIC } from '@/shared/auth/decorators/public.decorator.js';
-import { toRole } from '@/shared/auth/roles/role.js';
 
 @Injectable()
 export class AuthGuard implements CanActivate {

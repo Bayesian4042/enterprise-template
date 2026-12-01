@@ -1,11 +1,11 @@
 'use client';
 
-import { isAdmin } from '@/shared/auth/role';
-import { RequestError } from '@/shared/api/request';
-import { RequestStatus } from '@/shared/components/request-status';
+import { isAdmin } from '@repo/authz/roles';
 import { FeatureFlagListContainer } from '@/features/feature-flags/containers/feature-flag-list.container';
 import { useFeatureFlags } from '@/features/feature-flags/hooks/use-feature-flags';
 import { useCurrentUser } from '@/features/users/hooks/use-current-user';
+import { RequestError } from '@/shared/api/request';
+import { RequestStatus } from '@/shared/components/request-status';
 
 export function FeatureFlagAdminContainer() {
   const userQuery = useCurrentUser();

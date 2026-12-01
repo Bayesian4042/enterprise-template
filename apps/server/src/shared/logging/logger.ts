@@ -4,7 +4,7 @@ import type { LoggerService } from '@nestjs/common';
 import type { RequestHandler } from 'express';
 import { pino, type Logger } from 'pino';
 import { pinoHttp } from 'pino-http';
-import type { AppConfig } from '@/shared/config/configuration.js';
+import type { AppConfig } from '@/config/configuration.js';
 import {
   currentRequestContext,
   runInRequestContext,
@@ -49,7 +49,9 @@ export function requestLogging(root: Logger): RequestHandler {
       res.setHeader('x-request-id', id);
       return id;
     },
-    autoLogging: { ignore: (req) => req.url?.startsWith('/health') ?? false },
+    autoLogging: {
+      ignore: (req) => req.url?.startsWith('/api/health') ?? false,
+    },
     customLogLevel: (_req, res, error) =>
       error || res.statusCode >= 500
         ? 'error'

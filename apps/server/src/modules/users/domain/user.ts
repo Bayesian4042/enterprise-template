@@ -1,4 +1,4 @@
-import { toRole, type Role } from '@/shared/auth/roles/role.js';
+import { isAdmin, toRole, type Role } from '@repo/authz/roles';
 
 export class User {
   static from(record: {
@@ -26,6 +26,6 @@ export class User {
   ) {}
 
   get isAdmin(): boolean {
-    return this.role === 'admin';
+    return isAdmin(this.role);
   }
 }

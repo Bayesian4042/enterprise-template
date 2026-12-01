@@ -14,8 +14,6 @@ export interface AuditMetadata extends AuditOptions {
 }
 
 /**
- * Records an audit entry after the route runs, with the caller as actor and
- * `success` or `failure` as outcome. Routes rejected by a guard are not recorded.
  *
  * @example @Audit('users.updated', { target: 'User', targetParam: 'id' })
  */

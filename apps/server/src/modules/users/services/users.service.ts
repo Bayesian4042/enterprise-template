@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { AuthUser } from '@/shared/auth/auth-user.js';
+import type { UserDto } from '@/modules/users/services/dto/user.dto.js';
 import { GetUserUseCase } from '@/modules/users/services/use-cases/get-user.use-case.js';
 import { ListUsersUseCase } from '@/modules/users/services/use-cases/list-users.use-case.js';
-import type { UserDto } from '@/modules/users/services/dto/user.dto.js';
+import type { AuthUser } from '@/shared/auth/auth-user.js';
 
 @Injectable()
 export class UsersService {

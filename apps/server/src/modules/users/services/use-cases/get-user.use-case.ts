@@ -3,14 +3,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { subject } from '@casl/ability';
-import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
-import type { AuthUser } from '@/shared/auth/auth-user.js';
+import { subject } from '@repo/authz';
 import { UserRepository } from '@/modules/users/infrastructure/user.repository.js';
 import {
   toUserDto,
   type UserDto,
 } from '@/modules/users/services/dto/user.dto.js';
+import type { AuthUser } from '@/shared/auth/auth-user.js';
+import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 
 @Injectable()
 export class GetUserUseCase {
@@ -31,6 +31,7 @@ export class GetUserUseCase {
     if (!user) {
       throw new NotFoundException('User not found');
     }
+
     return toUserDto(user);
   }
 }
