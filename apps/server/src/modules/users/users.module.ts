@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { AuthModule } from '@/shared/auth/auth.module.js';
+import { PrismaModule } from '@/shared/database/prisma.module.js';
+import { UsersController } from '@/modules/users/controllers/users.controller.js';
+import { UserRepository } from '@/modules/users/infrastructure/user.repository.js';
+import { GetUserUseCase } from '@/modules/users/services/use-cases/get-user.use-case.js';
+import { ListUsersUseCase } from '@/modules/users/services/use-cases/list-users.use-case.js';
+import { UsersService } from '@/modules/users/services/users.service.js';
+
+@Module({
+  imports: [PrismaModule, AuthModule],
+  controllers: [UsersController],
+  providers: [UsersService, GetUserUseCase, ListUsersUseCase, UserRepository],
+  exports: [UsersService],
+})
+export class UsersModule {}

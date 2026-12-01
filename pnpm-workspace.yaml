@@ -1,0 +1,16 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+minimumReleaseAge: 1440
+
+overrides:
+  "@hey-api/openapi-ts>typescript": "5.9.3"
+
+allowBuilds:
+  "@parcel/watcher": true
+  "@scarf/scarf": false
+  '@prisma/engines': true
+  lefthook: true
+  "pnpm": true
+  prisma: true

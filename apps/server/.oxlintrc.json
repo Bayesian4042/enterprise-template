@@ -1,0 +1,54 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./node_modules/@repo/oxlint-config/base.json"],
+  "rules": {
+    "typescript/no-explicit-any": "off",
+    "typescript/no-floating-promises": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["./*", "../*"],
+            "message": "Import from src with the @/ alias, like '@/shared/auth/roles/role.js'. See .ai/architecture.md."
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "node": true
+  },
+  "overrides": [
+    {
+      "files": ["src/modules/*/domain/**", "src/shared/audit/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["./*", "../*"],
+                "message": "Import from src with the @/ alias, like '@/shared/auth/roles/role.js'. See .ai/architecture.md."
+              },
+              {
+                "group": ["@nestjs/*", "@repo/database", "**/generated/**", "better-auth", "better-auth/*", "@casl/*"],
+                "message": "Domain code stays free of frameworks, auth libraries and the database. See .ai/architecture.md."
+              },
+              {
+                "group": [
+                  "@/modules/*/services/**",
+                  "@/modules/*/infrastructure/**",
+                  "@/modules/*/controllers/**",
+                  "@/shared/**",
+                  "!@/shared/auth/roles/**"
+                ],
+                "message": "Domain code imports only its own module's domain code and shared/auth/roles. See .ai/architecture.md."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

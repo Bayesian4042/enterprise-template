@@ -1,0 +1,68 @@
+# Code style
+
+How code looks. The same rules apply to the server and the web app.
+
+## Quality
+
+- **Keep the code pristine** — Minimal, concise, and modular. No comment that restates the code. A comment stays only for a constraint or a contract the names cannot carry, such as a DTO field the OpenAPI plugin publishes.
+
+## Formatting
+
+- **Prettier owns layout** — Quotes, line width, trailing commas and JSX attribute wrapping come from the root `.prettierrc.json`. Run `pnpm format` to write it and `pnpm format:check` to fail on drift.
+- **One config** — Do not add a second Prettier config for the server or the web app. Oxlint is what differs: React and Next rules in the web app, domain import boundaries in the server.
+
+## Blank lines
+
+Prettier wraps long lines. It does not insert a blank line between logical blocks, and Oxlint has no rule for it either. Write one blank line by hand. Prettier keeps that one and removes any extras.
+
+- **After declarations** — A blank line between a group of `const`, `let` or `var` and the next kind of statement. Consecutive declarations stay together.
+- **After a branch** — A blank line after an `if`, `for`, `while`, `switch` or `try` before the next statement.
+- **Before a return** — A blank line before `return` when something comes above it.
+- **Between functions** — A blank line between functions, methods and classes.
+
+```tsx
+const { data: user, error, isPending } = useCurrentUser();
+
+if (isPending) return <RequestStatus message="Loading your profile…" />;
+
+if (error instanceof RequestError && error.status === 401) {
+  return <RequestStatus message="You are not signed in." />;
+}
+
+if (error) return <RequestStatus message="Could not load your profile." />;
+
+return <UserCard user={user} />;
+```
+
+## Values before markup
+
+A component declares what it will show, then the markup only reads those names. Props are unpacked at the top. Derived text is a variable above the `return`, not an expression inside the JSX.
+
+```tsx
+export function UserCard({ user }: { user: User }) {
+  const { name, email, role } = user;
+
+  return (
+    <article>
+      <h3>{name}</h3>
+      <p>{email}</p>
+      <p>{role}</p>
+    </article>
+  );
+}
+```
+
+## Contract types
+
+The Nest server owns the HTTP shapes. Classes in `*.dto.ts` are written into `apps/server/openapi.json` by the Swagger CLI plugin, and `pnpm openapi:generate` turns that file into the fetch client and TanStack Query options in `@repo/api-client`. The web app imports those types only in a feature's `api/` folder and maps them to a feature type before a hook, container, or component sees them. The server does not import `@repo/api-client`.
+
+```ts
+import type { UserDto } from '@repo/api-client';
+import type { User } from '@/features/users/model/user';
+
+function toUser(response: UserDto): User {
+  const { id, name, email, role, emailVerified } = response;
+
+  return { id, name, email, role, emailVerified };
+}
+```

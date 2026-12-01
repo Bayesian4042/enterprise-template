@@ -1,0 +1,9 @@
+// On/off state for a flag defined in @repo/flags. No row means the flag is off.
+
+model FeatureFlag {
+  key       String   @id
+  enabled   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@map("featureFlag")
+}

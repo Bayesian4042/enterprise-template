@@ -1,0 +1,11 @@
+{
+  "printWidth": 80,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "singleAttributePerLine": true,
+  "plugins": [
+    "prettier-plugin-tailwindcss",
+    "./prettier/jsx-curly-newline.mjs"
+  ],
+  "tailwindStylesheet": "./packages/tailwind-config/shared-styles.css"
+}

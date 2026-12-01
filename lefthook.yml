@@ -1,0 +1,13 @@
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      glob: "*"
+      run: pnpm exec secretlint --no-glob {staged_files}
+    format:
+      glob: "*.{ts,tsx,md}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    lint:
+      glob: "*.{ts,tsx}"
+      run: pnpm lint

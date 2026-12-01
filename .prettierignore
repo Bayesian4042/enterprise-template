@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+out
+build
+coverage
+.turbo
+pnpm-lock.yaml
+**/src/generated
+**/next-env.d.ts
+.ai/backend-server/prisma
+.ai/backend/prisma
