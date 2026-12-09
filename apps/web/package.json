@@ -16,10 +16,10 @@
     "@repo/authz": "workspace:*",
     "@repo/flags": "workspace:*",
     "@repo/ui": "workspace:*",
-    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-query": "5.108.5",
     "better-auth": "1.7.29",
-    "geist": "1.8.2",
-    "next": "16.4.6",
+    "geist": "1.9.2",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -27,14 +27,14 @@
     "@repo/oxlint-config": "workspace:*",
     "@repo/tailwind-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@tailwindcss/postcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "oxlint": "1.95.0",
-    "postcss": "8.5.32",
+    "oxlint": "1.96.0",
+    "postcss": "8.5.34",
     "react-doctor": "0.9.23",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }
 }
