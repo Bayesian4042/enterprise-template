@@ -21,6 +21,15 @@ export interface AppConfig {
       tenantId: string;
     };
   };
+  queue: {
+    redisUrl: string;
+  };
+  notifications: {
+    azure?: {
+      connectionString: string;
+      from: string;
+    };
+  };
 }
 
 export function toAppConfig(env: Env): AppConfig {
@@ -44,6 +53,18 @@ export function toAppConfig(env: Env): AppConfig {
         clientSecret: env.MICROSOFT_CLIENT_SECRET,
         tenantId: env.MICROSOFT_TENANT_ID,
       },
+    },
+    queue: {
+      redisUrl: env.REDIS_URL,
+    },
+    notifications: {
+      azure:
+        env.AZURE_COMMUNICATION_CONNECTION_STRING && env.EMAIL_FROM
+          ? {
+              connectionString: env.AZURE_COMMUNICATION_CONNECTION_STRING,
+              from: env.EMAIL_FROM,
+            }
+          : undefined,
     },
   };
 }

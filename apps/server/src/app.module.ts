@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
-import { createZodValidationPipe, ZodSerializerInterceptor } from 'nestjs-zod';
+import { ZodSerializerInterceptor } from 'nestjs-zod';
 import { toAppConfig } from '@/config/configuration.js';
 import { validateEnv } from '@/config/env.js';
 import { HealthModule } from '@/health/health.module.js';
@@ -11,11 +11,9 @@ import { AuditModule } from '@/shared/audit/audit.module.js';
 import { AuthModule } from '@/shared/auth/auth.module.js';
 import { ExceptionModule } from '@/shared/exception/exception.module.js';
 import { FeatureFlagsModule } from '@/shared/feature-flags/feature-flags.module.js';
+import { QueueModule } from '@/shared/queue/queue.module.js';
 import { SecurityModule } from '@/shared/security/security.module.js';
-
-const ZodValidationPipe = createZodValidationPipe({
-  strictSchemaDeclaration: true,
-});
+import { AppValidationPipe } from '@/shared/validation/app-validation.pipe.js';
 
 @Module({
   imports: [
@@ -25,6 +23,7 @@ const ZodValidationPipe = createZodValidationPipe({
       validate: (raw: Record<string, unknown>) => toAppConfig(validateEnv(raw)),
     }),
     EventEmitterModule.forRoot(),
+    QueueModule,
     SecurityModule,
     ExceptionModule,
     AuditModule,
@@ -36,7 +35,7 @@ const ZodValidationPipe = createZodValidationPipe({
   providers: [
     {
       provide: APP_PIPE,
-      useClass: ZodValidationPipe,
+      useClass: AppValidationPipe,
     },
     {
       provide: APP_INTERCEPTOR,

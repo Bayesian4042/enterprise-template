@@ -7,19 +7,21 @@ import {
 import { subject } from '@repo/authz';
 import { User } from '@/modules/users/domain/user.js';
 import { InvalidUserNameError } from '@/modules/users/exception/invalid-user-name.exception.js';
-import { UserRepository } from '@/modules/users/infrastructure/user.repository.js';
+import { UserRepositoryPort } from '@/modules/users/ports/user.repository.port.js';
 import {
   toUserDto,
   type UserDto,
 } from '@/modules/users/services/dto/user.dto.js';
 import type { AuthUser } from '@/shared/auth/auth-user.js';
 import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
+import { NotificationsService } from '@/shared/notifications/services/notifications.service.js';
 
 @Injectable()
 export class RenameUserUseCase {
   constructor(
-    private readonly users: UserRepository,
+    private readonly users: UserRepositoryPort,
     private readonly abilities: AbilityFactory,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async execute(
@@ -41,6 +43,12 @@ export class RenameUserUseCase {
 
     const renamed = this.rename(user, name);
     const saved = await this.users.save(renamed);
+
+    await this.notifications.sendEmail({
+      to: saved.email,
+      subject: 'Your name was changed',
+      text: `The name on your account is now "${saved.name}". If you did not make this change, contact your administrator.`,
+    });
 
     return toUserDto(saved);
   }

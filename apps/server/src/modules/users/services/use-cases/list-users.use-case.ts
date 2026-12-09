@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { UserRepository } from '@/modules/users/infrastructure/user.repository.js';
+import { UserRepositoryPort } from '@/modules/users/ports/user.repository.port.js';
 import {
   toUserDto,
   type UserDto,
@@ -7,7 +7,7 @@ import {
 
 @Injectable()
 export class ListUsersUseCase {
-  constructor(private readonly users: UserRepository) {}
+  constructor(private readonly users: UserRepositoryPort) {}
 
   async execute(): Promise<UserDto[]> {
     const users = await this.users.findAll();

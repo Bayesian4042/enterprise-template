@@ -26,6 +26,9 @@ export interface Env {
   MICROSOFT_CLIENT_ID: string;
   MICROSOFT_CLIENT_SECRET: string;
   MICROSOFT_TENANT_ID: string;
+  REDIS_URL: string;
+  AZURE_COMMUNICATION_CONNECTION_STRING?: string;
+  EMAIL_FROM?: string;
 }
 
 const SECURE_SSL_MODES = ['require', 'verify-ca', 'verify-full'];
@@ -106,7 +109,42 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     MICROSOFT_CLIENT_ID: required('MICROSOFT_CLIENT_ID'),
     MICROSOFT_CLIENT_SECRET: required('MICROSOFT_CLIENT_SECRET'),
     MICROSOFT_TENANT_ID: required('MICROSOFT_TENANT_ID'),
+    REDIS_URL: required('REDIS_URL'),
+    AZURE_COMMUNICATION_CONNECTION_STRING: optional(
+      'AZURE_COMMUNICATION_CONNECTION_STRING',
+    ),
+    EMAIL_FROM: optional('EMAIL_FROM'),
   };
+
+  if (env.REDIS_URL) {
+    const protocol = parseUrl(env.REDIS_URL)?.protocol;
+    if (protocol !== 'redis:' && protocol !== 'rediss:') {
+      problems.push('REDIS_URL must start with redis:// or rediss://');
+    } else if (production && protocol !== 'rediss:') {
+      problems.push('REDIS_URL must use rediss:// (TLS) in production');
+    }
+  }
+
+  const sendsEmail =
+    production ||
+    env.AZURE_COMMUNICATION_CONNECTION_STRING !== undefined ||
+    env.EMAIL_FROM !== undefined;
+
+  if (sendsEmail && !env.AZURE_COMMUNICATION_CONNECTION_STRING) {
+    problems.push(
+      production
+        ? 'AZURE_COMMUNICATION_CONNECTION_STRING is required in production'
+        : 'AZURE_COMMUNICATION_CONNECTION_STRING is required when EMAIL_FROM is set',
+    );
+  }
+
+  if (sendsEmail && !env.EMAIL_FROM) {
+    problems.push(
+      production
+        ? 'EMAIL_FROM is required in production'
+        : 'EMAIL_FROM is required when AZURE_COMMUNICATION_CONNECTION_STRING is set',
+    );
+  }
 
   if (
     env.MICROSOFT_TENANT_ID &&

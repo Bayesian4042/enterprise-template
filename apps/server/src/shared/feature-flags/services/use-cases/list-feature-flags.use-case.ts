@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { flagCatalog } from '@repo/flags';
 import type { AppConfig } from '@/config/configuration.js';
-import { FeatureFlagRepository } from '@/shared/feature-flags/infrastructure/feature-flag.repository.js';
+import { FeatureFlagRepositoryPort } from '@/shared/feature-flags/ports/feature-flag.repository.port.js';
 import {
   toFeatureFlagDto,
   type FeatureFlagDto,
@@ -11,7 +11,7 @@ import {
 @Injectable()
 export class ListFeatureFlagsUseCase {
   constructor(
-    private readonly flags: FeatureFlagRepository,
+    private readonly flags: FeatureFlagRepositoryPort,
     private readonly config: ConfigService<AppConfig, true>,
   ) {}
 

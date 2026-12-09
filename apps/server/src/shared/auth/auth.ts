@@ -4,6 +4,7 @@ import { admin, twoFactor } from 'better-auth/plugins';
 import type { PrismaClient } from '@repo/database';
 import { isEnabledForEnv } from '@repo/flags';
 import type { AppConfig } from '@/config/configuration.js';
+import { createAuthAuditHooks } from '@/shared/audit/controllers/auth-audit.hooks.js';
 import type { AuditService } from '@/shared/audit/services/audit.service.js';
 
 export const AUTH = Symbol('Auth');
@@ -76,7 +77,7 @@ export function createAuth(
       admin({ defaultRole: 'user', adminRoles: ['admin'] }),
       twoFactor({ issuer: 'Enterprise Template' }),
     ],
-    ...audit.hooks(),
+    ...createAuthAuditHooks(audit),
   });
 }
 

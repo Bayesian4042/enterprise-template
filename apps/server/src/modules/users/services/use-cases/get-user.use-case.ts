@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { subject } from '@repo/authz';
-import { UserRepository } from '@/modules/users/infrastructure/user.repository.js';
+import { UserRepositoryPort } from '@/modules/users/ports/user.repository.port.js';
 import {
   toUserDto,
   type UserDto,
@@ -15,7 +15,7 @@ import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 @Injectable()
 export class GetUserUseCase {
   constructor(
-    private readonly users: UserRepository,
+    private readonly users: UserRepositoryPort,
     private readonly abilities: AbilityFactory,
   ) {}
 

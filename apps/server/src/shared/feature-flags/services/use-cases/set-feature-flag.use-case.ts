@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { flagByKey } from '@repo/flags';
-import { FeatureFlagRepository } from '@/shared/feature-flags/infrastructure/feature-flag.repository.js';
+import { FeatureFlagRepositoryPort } from '@/shared/feature-flags/ports/feature-flag.repository.port.js';
 import {
   toFeatureFlagDto,
   type FeatureFlagDto,
@@ -12,7 +12,7 @@ import {
 
 @Injectable()
 export class SetFeatureFlagUseCase {
-  constructor(private readonly flags: FeatureFlagRepository) {}
+  constructor(private readonly flags: FeatureFlagRepositoryPort) {}
 
   async execute(key: string, enabled: boolean): Promise<FeatureFlagDto> {
     const flag = flagByKey(key);

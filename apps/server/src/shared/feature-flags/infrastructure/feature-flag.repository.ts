@@ -1,14 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@/shared/database/prisma.service.js';
-
-export interface StoredFlag {
-  key: string;
-  enabled: boolean;
-  updatedAt: Date;
-}
+import type {
+  FeatureFlagRepositoryPort,
+  StoredFlag,
+} from '@/shared/feature-flags/ports/feature-flag.repository.port.js';
 
 @Injectable()
-export class FeatureFlagRepository {
+export class FeatureFlagRepository implements FeatureFlagRepositoryPort {
   constructor(private readonly prisma: PrismaService) {}
 
   async findAll(): Promise<StoredFlag[]> {

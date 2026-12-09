@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import type { Logger } from 'pino';
 
 export interface RequestContext {
-  logger: Logger;
+  logger?: Logger;
   requestId: string;
   ipAddress?: string;
   userAgent?: string;
@@ -10,8 +10,11 @@ export interface RequestContext {
 
 const storage = new AsyncLocalStorage<RequestContext>();
 
-export function runInRequestContext(context: RequestContext, next: () => void) {
-  storage.run(context, next);
+export function runInRequestContext<T>(
+  context: RequestContext,
+  next: () => T,
+): T {
+  return storage.run(context, next);
 }
 
 export function currentRequestContext(): RequestContext | undefined {

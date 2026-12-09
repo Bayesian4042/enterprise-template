@@ -1,8 +1,12 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import type { MockInstance } from 'vitest';
 import { flagCatalog } from '@repo/flags';
 import type { AppConfig } from '@/config/configuration.js';
-import { FeatureFlagRepository } from '@/shared/feature-flags/infrastructure/feature-flag.repository.js';
+import {
+  FeatureFlagRepositoryPort,
+  type StoredFlag,
+} from '@/shared/feature-flags/ports/feature-flag.repository.port.js';
 import { EvaluateFeatureFlagUseCase } from '@/shared/feature-flags/services/use-cases/evaluate-feature-flag.use-case.js';
 import { ListFeatureFlagsUseCase } from '@/shared/feature-flags/services/use-cases/list-feature-flags.use-case.js';
 import { SetFeatureFlagUseCase } from '@/shared/feature-flags/services/use-cases/set-feature-flag.use-case.js';
@@ -31,36 +35,51 @@ function configFor(env: 'development' | 'test' | 'production') {
   } as unknown as ConfigService<AppConfig, true>;
 }
 
+class InMemoryFeatureFlagRepository extends FeatureFlagRepositoryPort {
+  private readonly rows: Map<string, StoredFlag>;
+
+  constructor(flags: StoredFlag[] = []) {
+    super();
+    this.rows = new Map(flags.map((flag) => [flag.key, flag]));
+  }
+
+  async findAll(): Promise<StoredFlag[]> {
+    return [...this.rows.values()];
+  }
+
+  async findByKey(key: string): Promise<StoredFlag | null> {
+    return this.rows.get(key) ?? null;
+  }
+
+  async save(key: string, enabled: boolean): Promise<StoredFlag> {
+    const flag = { key, enabled, updatedAt: new Date() };
+    this.rows.set(key, flag);
+    return flag;
+  }
+}
+
 describe('feature flag use cases', () => {
-  const stored = {
-    key: 'ops_maintenance',
-    enabled: true,
-    updatedAt: new Date('2026-11-30T00:00:00.000Z'),
-  };
-  let findAll: ReturnType<typeof vi.fn<FeatureFlagRepository['findAll']>>;
-  let findByKey: ReturnType<typeof vi.fn<FeatureFlagRepository['findByKey']>>;
-  let save: ReturnType<typeof vi.fn<FeatureFlagRepository['save']>>;
-  let repository: FeatureFlagRepository;
+  let repository: InMemoryFeatureFlagRepository;
+  let findByKey: MockInstance<FeatureFlagRepositoryPort['findByKey']>;
+  let save: MockInstance<FeatureFlagRepositoryPort['save']>;
 
   beforeEach(() => {
-    findAll = vi.fn<FeatureFlagRepository['findAll']>(async () => [stored]);
-    findByKey = vi.fn<FeatureFlagRepository['findByKey']>(async (key) =>
-      key === stored.key ? stored : null);
-    save = vi.fn<FeatureFlagRepository['save']>(async (key, enabled) => ({
-      key,
-      enabled,
-      updatedAt: stored.updatedAt,
-    }));
-    repository = {
-      findAll,
-      findByKey,
-      save,
-    } as unknown as FeatureFlagRepository;
+    repository = new InMemoryFeatureFlagRepository([
+      {
+        key: 'ops_maintenance',
+        enabled: true,
+        updatedAt: new Date('2026-11-30T00:00:00.000Z'),
+      },
+    ]);
+    findByKey = vi.spyOn(repository, 'findByKey');
+    save = vi.spyOn(repository, 'save');
   });
 
   it('lists catalog flags and treats a missing row as off', async () => {
-    findAll.mockResolvedValue([]);
-    const useCase = new ListFeatureFlagsUseCase(repository, configFor('test'));
+    const useCase = new ListFeatureFlagsUseCase(
+      new InMemoryFeatureFlagRepository(),
+      configFor('test'),
+    );
     const flags = await useCase.execute();
     const maintenance = flags.find((flag) => flag.key === 'ops_maintenance');
 
@@ -111,9 +130,8 @@ describe('feature flag use cases', () => {
   });
 
   it('evaluates a missing flag as off', async () => {
-    findByKey.mockResolvedValue(null);
     const useCase = new EvaluateFeatureFlagUseCase(
-      repository,
+      new InMemoryFeatureFlagRepository(),
       configFor('test'),
     );
 

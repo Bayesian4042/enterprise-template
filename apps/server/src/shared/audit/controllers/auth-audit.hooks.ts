@@ -12,7 +12,7 @@ const AUDITED_PATHS = [
   '/admin/',
 ];
 
-export function createAuditHooks(audit: AuditService) {
+export function createAuthAuditHooks(audit: AuditService) {
   return {
     hooks: {
       after: createAuthMiddleware(async (ctx) => {

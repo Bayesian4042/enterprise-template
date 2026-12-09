@@ -21,7 +21,12 @@
   },
   "overrides": [
     {
-      "files": ["src/modules/*/domain/**", "src/shared/audit/domain/**"],
+      "files": [
+        "src/modules/*/domain/**",
+        "src/modules/*/ports/**",
+        "src/shared/*/domain/**",
+        "src/shared/*/ports/**"
+      ],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -50,6 +55,7 @@
                   "@/modules/*/infrastructure/**",
                   "@/modules/*/controllers/**",
                   "@/shared/**",
+                  "!@/shared/*/domain/**",
                   "!@/shared/exception/domain.exception",
                   "!@/shared/exception/domain.exception.js"
                 ],

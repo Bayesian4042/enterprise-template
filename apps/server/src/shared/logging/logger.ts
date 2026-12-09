@@ -106,7 +106,7 @@ export class AppLogger implements LoggerService {
     message: unknown,
     params: unknown[],
   ) {
-    const logger = currentRequestContext()?.logger ?? this.root;
+    const logger = this.contextLogger();
     const rest = [...params];
     const context =
       typeof rest.at(-1) === 'string' ? (rest.pop() as string) : undefined;
@@ -126,5 +126,15 @@ export class AppLogger implements LoggerService {
     } else {
       logger[level](fields, String(message));
     }
+  }
+
+  private contextLogger(): Logger {
+    const context = currentRequestContext();
+
+    if (!context) {
+      return this.root;
+    }
+
+    return context.logger ?? this.root.child({ reqId: context.requestId });
   }
 }

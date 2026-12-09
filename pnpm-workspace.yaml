@@ -10,5 +10,6 @@ allowBuilds:
   '@prisma/engines': true
   esbuild: true
   lefthook: true
+  msgpackr-extract: false
   'pnpm': true
   prisma: true

@@ -8,6 +8,19 @@ const valid = {
   MICROSOFT_CLIENT_ID: '00000000-0000-0000-0000-000000000000',
   MICROSOFT_CLIENT_SECRET: 'microsoft-client-secret',
   MICROSOFT_TENANT_ID: '11111111-1111-1111-1111-111111111111',
+  REDIS_URL: 'redis://localhost:6379',
+};
+
+const production = {
+  ...valid,
+  NODE_ENV: 'production',
+  DATABASE_URL: `${valid.DATABASE_URL}?sslmode=require`,
+  BETTER_AUTH_URL: 'https://api.example.com',
+  TRUSTED_ORIGINS: 'https://app.example.com',
+  REDIS_URL: 'rediss://cache.example.com:6380',
+  AZURE_COMMUNICATION_CONNECTION_STRING:
+    'endpoint=https://mail.communication.azure.com/;accesskey=key',
+  EMAIL_FROM: 'DoNotReply@example.com',
 };
 
 describe('validateEnv', () => {
@@ -51,7 +64,40 @@ describe('validateEnv', () => {
           tenantId: valid.MICROSOFT_TENANT_ID,
         },
       },
+      queue: { redisUrl: valid.REDIS_URL },
+      notifications: { azure: undefined },
     });
+  });
+
+  it('accepts a complete production environment', () => {
+    expect(toAppConfig(validateEnv(production)).notifications).toEqual({
+      azure: {
+        connectionString: production.AZURE_COMMUNICATION_CONNECTION_STRING,
+        from: production.EMAIL_FROM,
+      },
+    });
+  });
+
+  it('requires TLS to Redis and an email provider in production', () => {
+    expect(() =>
+      validateEnv({
+        ...production,
+        REDIS_URL: 'redis://cache.example.com:6379',
+        AZURE_COMMUNICATION_CONNECTION_STRING: '',
+        EMAIL_FROM: '',
+      })).toThrow(
+      /REDIS_URL must use rediss:\/\/[\s\S]*AZURE_COMMUNICATION_CONNECTION_STRING is required in production[\s\S]*EMAIL_FROM is required in production/,
+    );
+  });
+
+  it('requires a sender address once Azure is configured', () => {
+    expect(() =>
+      validateEnv({
+        ...valid,
+        TRUSTED_ORIGINS: 'http://localhost:3001',
+        AZURE_COMMUNICATION_CONNECTION_STRING:
+          production.AZURE_COMMUNICATION_CONNECTION_STRING,
+      })).toThrow(/EMAIL_FROM is required when/);
   });
 
   it('lists every problem at once', () => {

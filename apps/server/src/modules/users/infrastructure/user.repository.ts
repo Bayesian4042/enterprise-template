@@ -1,9 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { User } from '@/modules/users/domain/user.js';
+import type { UserRepositoryPort } from '@/modules/users/ports/user.repository.port.js';
 import { PrismaService } from '@/shared/database/prisma.service.js';
 
 @Injectable()
-export class UserRepository {
+export class UserRepository implements UserRepositoryPort {
   constructor(private readonly prisma: PrismaService) {}
 
   async findById(id: string): Promise<User | null> {
