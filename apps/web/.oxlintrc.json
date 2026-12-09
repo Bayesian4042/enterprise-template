@@ -8,7 +8,7 @@
         "patterns": [
           {
             "group": ["./*", "../*"],
-            "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+            "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
           }
         ]
       }
@@ -24,11 +24,11 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@/features/*/**"],
-                "message": "Routes import a feature only through its index, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Routes import a feature only through its index, like '@/features/users'. See .harness/frontend-web/architecture.md."
               }
             ]
           }
@@ -44,7 +44,7 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": [
@@ -54,11 +54,11 @@
                   "@/features/*/hooks/**",
                   "@/features/*/containers/**"
                 ],
-                "message": "Components only render props. Fetch data in a hook and pass it down from a container. See .ai/web-architecture.md."
+                "message": "Components only render props. Fetch data in a hook and pass it down from a container. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@repo/api-client"],
-                "message": "Contract types stay in the API call. Components use the feature model. See .ai/code-style.md."
+                "message": "Contract types stay in the API call. Components use the feature model. See .harness/code-style.md."
               }
             ]
           }
@@ -74,14 +74,14 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": [
                   "@/features/*/components/**",
                   "@/features/*/containers/**"
                 ],
-                "message": "The API call maps the contract and returns the feature model. No UI. See .ai/code-style.md."
+                "message": "The API call maps the contract and returns the feature model. No UI. See .harness/code-style.md."
               }
             ]
           }
@@ -97,18 +97,18 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": [
                   "@/features/*/components/**",
                   "@/features/*/containers/**"
                 ],
-                "message": "Hooks hold data logic only, no UI. See .ai/web-architecture.md."
+                "message": "Hooks hold data logic only, no UI. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@repo/api-client"],
-                "message": "Contract types stay in the API call. See .ai/code-style.md."
+                "message": "Contract types stay in the API call. See .harness/code-style.md."
               }
             ]
           }
@@ -124,11 +124,11 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@repo/api-client"],
-                "message": "Contract types stay in the API call. See .ai/code-style.md."
+                "message": "Contract types stay in the API call. See .harness/code-style.md."
               }
             ]
           }
@@ -144,11 +144,11 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@/features/**"],
-                "message": "Shared code can't depend on a feature. See .ai/web-architecture.md."
+                "message": "Shared code can't depend on a feature. See .harness/frontend-web/architecture.md."
               }
             ]
           }
@@ -164,19 +164,19 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/features/users'. See .ai/web-architecture.md."
+                "message": "Import from src with the @/ alias, like '@/features/users'. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@/features/**"],
-                "message": "Shared code can't depend on a feature. See .ai/web-architecture.md."
+                "message": "Shared code can't depend on a feature. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@tanstack/*", "@/shared/api/**"],
-                "message": "Components only render props. Fetch data in a hook and pass it down from a container. See .ai/web-architecture.md."
+                "message": "Components only render props. Fetch data in a hook and pass it down from a container. See .harness/frontend-web/architecture.md."
               },
               {
                 "group": ["@repo/api-client"],
-                "message": "Contract types stay in the API call. See .ai/code-style.md."
+                "message": "Contract types stay in the API call. See .harness/code-style.md."
               }
             ]
           }

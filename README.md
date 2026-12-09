@@ -1,60 +1,82 @@
-# Turborepo Tailwind CSS starter
+# Enterprise template
 
-This Turborepo starter is maintained by the Turborepo core team.
+Starting point for internal business apps. NestJS API, Next.js web app, PostgreSQL, Microsoft Entra ID sign-in.
 
-## Using this example
+## Stack
 
-Use Node.js 26.13.0 or newer and pnpm 12.16.1.
+- **API** — NestJS 12, Prisma 7, Better Auth 1.7, CASL 7, Zod 4 (`nestjs-zod`)
+- **Web** — Next.js 16, React 19, TanStack Query 5, Tailwind CSS 4
+- **API client** — Orval 8 generates a typed fetch client from the API's OpenAPI spec into `@repo/api-client`
+- **Lint and format** — Oxlint, Prettier, Secretlint, Lefthook git hooks
+- **Repo** — pnpm 12 workspaces, Turborepo 2, TypeScript 6, Vitest 4
 
-Create a new repository with this example:
+## Layout
 
-```sh
-npx create-turbo@latest -e with-tailwind
+```
+apps/
+  server/            NestJS API (:4000, routes under /api)
+  web/               Next.js app (:3001)
+packages/
+  database/          Prisma schema, migrations, client
+  authz/             Roles and CASL permission rules
+  flags/             Feature flag catalog
+  api-client/        Typed client generated from the API
+  ui/                Shared React components
+  *-config/          TypeScript, Oxlint, Tailwind config
+.harness/            Engineering guidelines
 ```
 
-From the generated repository (or this example's directory), install dependencies and start both apps:
+## Setup
+
+Needs Node 26.13+, pnpm 12.16, PostgreSQL.
 
 ```sh
 pnpm install
+cp apps/server/.env.example apps/server/.env
+cp apps/web/.env.example apps/web/.env
+```
+
+- `apps/server/.env` — `DATABASE_URL`, `BETTER_AUTH_SECRET`, Microsoft Entra ID values
+- `packages/database/.env` — `DATABASE_URL` for the Prisma CLI
+
+```sh
+pnpm db:deploy
 pnpm dev
 ```
 
-Open `docs` at [http://localhost:3000](http://localhost:3000) and `web` at [http://localhost:3001](http://localhost:3001).
+The API will not start without the Microsoft values. In development, email and password sign-in also works for test accounts.
 
-Run `pnpm build`, `pnpm lint`, and `pnpm check-types` from the repository root to build, lint, and type-check all packages.
+## Commands
 
-## What's inside?
+- `pnpm dev` — run the API and web app
+- `pnpm build` — build everything
+- `pnpm lint` / `pnpm check-types` / `pnpm format`
+- `pnpm test` — server tests
+- `pnpm db:migrate` — create and apply a migration
+- `pnpm db:deploy` — apply pending migrations
+- `pnpm db:studio` — Prisma Studio
+- `pnpm openapi:generate` — refresh `@repo/api-client` after API changes
 
-This Turborepo includes the following packages/apps:
+## Deploy
 
-### Apps and Packages
+One image per app. Build from the repo root.
 
-- `docs`: a [Next.js](https://nextjs.org/) app with [Tailwind CSS](https://tailwindcss.com/)
-- `web`: another [Next.js](https://nextjs.org/) app with [Tailwind CSS](https://tailwindcss.com/)
-- `ui`: a compiled React component library with [Tailwind CSS](https://tailwindcss.com/) shared by both `web` and `docs` applications
-- `@repo/tailwind-config`: shared Tailwind CSS theme and PostCSS configuration
-- `@repo/database`: the shared [Prisma](https://www.prisma.io/) schema, migrations and client for PostgreSQL
-- `@repo/oxlint-config`: shared `oxlint` configurations (base, React and Next.js)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+```sh
+docker build -f apps/server/Dockerfile -t server .
+docker build -f apps/web/Dockerfile --build-arg NEXT_PUBLIC_API_URL=https://api.example.com -t web .
+```
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+- **Server** — one image for every environment; env vars from `apps/server/.env.example` at runtime. Port 4000.
+- **Web** — one image per environment; `NEXT_PUBLIC_API_URL` is fixed at build time. Port 3001.
+- **Migrations** — run `pnpm db:deploy` once before rolling out, not on container start.
+- **Health** — `GET /api/health/live` and `/api/health/ready` on the server.
 
-### Building packages/ui
+## How it is built
 
-The `ui` package compiles its components and type declarations with TypeScript and its styles with the Tailwind CSS CLI into `dist`. Both Next.js apps consume these built exports. Turborepo runs `build:components` and `build:styles` before building dependent apps, and builds the shared package before starting their development servers. The `ui` development tasks then watch for component and style changes.
+- One module per business area in `apps/server/src/modules`: controller, service, use cases, domain
+- Every route needs a session unless marked `@Public()`
+- Permissions defined once in `@repo/authz`; the API enforces them
+- Errors return one shape: `statusCode`, `message`, `requestId`
+- Web app calls the API through `@repo/api-client`; sign-in goes through Better Auth
 
-- Share one theme from `packages/tailwind-config/shared-styles.css` across apps and packages.
-- Keep component compilation independent of the consuming framework.
-- Avoid class-name collisions by using Tailwind CSS v4's `ui:` prefix via `@import "tailwindcss" prefix(ui);` in [packages/ui/src/styles.css](packages/ui/src/styles.css).
-- Maintain clear package export boundaries.
-
-Another option is to consume `packages/ui` directly from source without building. Tailwind CSS v4 automatically detects class names in your source files, but it does not scan other packages in `node_modules`. If you use this option, update the package exports to point to source, configure Next.js to transpile `@repo/ui`, and add [`@source` directives](https://tailwindcss.com/docs/functions-and-directives#source-directive) to your apps' CSS entry points. Keep a prefixed CSS entry point for the `ui:` classes, or remove the prefixes when letting the apps generate those styles.
-
-### Utilities
-
-This Turborepo has some additional tools already set up for you:
-
-- [Tailwind CSS](https://tailwindcss.com/) for styles
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) for code linting
-- [Prettier](https://prettier.io) for code formatting
+Read [`.harness/index.md`](.harness/index.md) before changing code.

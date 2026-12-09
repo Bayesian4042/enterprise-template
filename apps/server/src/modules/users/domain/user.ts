@@ -1,4 +1,7 @@
 import { isAdmin, toRole, type Role } from '@repo/authz/roles';
+import { InvalidUserNameError } from '@/modules/users/exception/invalid-user-name.exception.js';
+
+const MAX_NAME_LENGTH = 80;
 
 export class User {
   static from(record: {
@@ -27,5 +30,21 @@ export class User {
 
   get isAdmin(): boolean {
     return isAdmin(this.role);
+  }
+
+  changeName(name: string): User {
+    const trimmed = name.trim();
+
+    if (trimmed.length === 0 || trimmed.length > MAX_NAME_LENGTH) {
+      throw new InvalidUserNameError();
+    }
+
+    return new User(
+      this.id,
+      trimmed,
+      this.email,
+      this.role,
+      this.emailVerified,
+    );
   }
 }

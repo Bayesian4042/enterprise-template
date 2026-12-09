@@ -10,7 +10,7 @@
         "patterns": [
           {
             "group": ["./*", "../*"],
-            "message": "Import from src with the @/ alias, like '@/shared/auth/auth-user.js'. See .ai/architecture.md."
+            "message": "Import from src with the @/ alias, like '@/shared/auth/auth-user.js'. See .harness/backend-server/architecture.md."
           }
         ]
       }
@@ -29,7 +29,7 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/modules/users/domain/user.js'. See .ai/architecture.md."
+                "message": "Import from src with the @/ alias, like '@/modules/users/domain/user.js'. See .harness/backend-server/architecture.md."
               },
               {
                 "group": [
@@ -42,16 +42,18 @@
                   "better-auth",
                   "better-auth/*"
                 ],
-                "message": "Domain code stays free of frameworks, auth libraries and the database. Roles come from @repo/authz/roles. See .ai/architecture.md."
+                "message": "Domain code stays free of frameworks, auth libraries and the database. Roles come from @repo/authz/roles. See .harness/backend-server/architecture.md."
               },
               {
                 "group": [
                   "@/modules/*/services/**",
                   "@/modules/*/infrastructure/**",
                   "@/modules/*/controllers/**",
-                  "@/shared/**"
+                  "@/shared/**",
+                  "!@/shared/exception/domain.exception",
+                  "!@/shared/exception/domain.exception.js"
                 ],
-                "message": "Domain code imports only its own module's domain code and @repo/authz/roles. See .ai/architecture.md."
+                "message": "Domain code imports only its own module's domain code and @repo/authz/roles. See .harness/backend-server/architecture.md."
               }
             ]
           }

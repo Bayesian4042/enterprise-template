@@ -1,10 +1,12 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch } from '@nestjs/common';
 import { ZodResponse } from 'nestjs-zod';
 import {
+  RenameUserDto,
   UserDto,
   UserIdParamsDto,
 } from '@/modules/users/services/dto/user.dto.js';
 import { UsersService } from '@/modules/users/services/users.service.js';
+import { Audit } from '@/shared/audit/controllers/audit.decorator.js';
 import type { AuthUser } from '@/shared/auth/auth-user.js';
 import { CheckPolicies } from '@/shared/auth/decorators/check-policies.decorator.js';
 import { CurrentUser } from '@/shared/auth/decorators/current-user.decorator.js';
@@ -24,6 +26,17 @@ export class UsersController {
   @ZodResponse({ status: 200, type: UserDto })
   me(@CurrentUser() actor: AuthUser): Promise<UserDto> {
     return this.users.getCurrentUser(actor);
+  }
+
+  @Patch(':id')
+  @Audit('users.renamed', { target: 'User', targetParam: 'id' })
+  @ZodResponse({ status: 200, type: UserDto })
+  rename(
+    @CurrentUser() actor: AuthUser,
+    @Param() params: UserIdParamsDto,
+    @Body() body: RenameUserDto,
+  ): Promise<UserDto> {
+    return this.users.rename(actor, params.id, body.name);
   }
 
   @Get(':id')

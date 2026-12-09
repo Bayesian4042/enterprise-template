@@ -22,7 +22,7 @@ export function EmailPasswordSignIn() {
     ? emailPasswordCopy.waiting
     : signingUp
       ? emailPasswordCopy.createAccount
-      : emailPasswordCopy.emailSignIn;
+      : emailPasswordCopy.signIn;
   const switchLabel = signingUp
     ? emailPasswordCopy.switchToSignIn
     : emailPasswordCopy.switchToSignUp;

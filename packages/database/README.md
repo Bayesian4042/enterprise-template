@@ -1,32 +1,29 @@
 # `@repo/database`
 
-The shared Prisma schema, migrations and client for the PostgreSQL database. Services import `createPrismaClient` and the generated types from here.
+Prisma schema, migrations, client. PostgreSQL.
 
 ## Setup
 
-Create `packages/database/.env` with the connection string used by the Prisma CLI (migrations, Studio):
+`packages/database/.env` for the Prisma CLI (migrate, Studio):
 
 ```
 DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
 ```
 
-Each service also sets its own `DATABASE_URL` for runtime. They can point to different databases.
+Runtime `DATABASE_URL` on each service.
 
 ## Commands
 
-Run these from the repository root with `pnpm --filter @repo/database <script>`, or from this folder.
+From the repo root:
 
-| Script        | What it does                                            |
-| ------------- | ------------------------------------------------------- |
-| `db:generate` | Generates the client into `src/generated` (git-ignored) |
-| `db:migrate`  | Creates and applies a migration in development          |
-| `db:deploy`   | Applies pending migrations (CI and production)          |
-| `db:studio`   | Opens Prisma Studio                                     |
-| `build`       | Compiles to `dist`. Turbo runs `db:generate` first      |
+- `pnpm db:generate` — client into `src/generated` (gitignored)
+- `pnpm db:migrate` — create and apply a migration locally
+- `pnpm db:deploy` — apply pending migrations
+- `pnpm db:studio` — Prisma Studio
+- `pnpm build` — compile `dist` (`db:generate` first)
+- `pnpm check-types` — typecheck (`db:generate` first)
 
-`pnpm build` and `pnpm check-types` from the root run `db:generate` automatically, because Turbo declares it as a dependency in `turbo.json`.
-
-## Use it in a service
+## In a service
 
 ```ts
 import { createPrismaClient } from '@repo/database';

@@ -9,6 +9,7 @@ import { HealthModule } from '@/health/health.module.js';
 import { UsersModule } from '@/modules/users/users.module.js';
 import { AuditModule } from '@/shared/audit/audit.module.js';
 import { AuthModule } from '@/shared/auth/auth.module.js';
+import { ExceptionModule } from '@/shared/exception/exception.module.js';
 import { FeatureFlagsModule } from '@/shared/feature-flags/feature-flags.module.js';
 import { SecurityModule } from '@/shared/security/security.module.js';
 
@@ -25,6 +26,7 @@ const ZodValidationPipe = createZodValidationPipe({
     }),
     EventEmitterModule.forRoot(),
     SecurityModule,
+    ExceptionModule,
     AuditModule,
     AuthModule,
     HealthModule,

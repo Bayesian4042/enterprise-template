@@ -1,21 +1,21 @@
 ---
 name: engineering-guidelines
 description: >-
-  Follow this repository's engineering guidelines in .ai before writing,
+  Follow this repository's engineering guidelines in .harness before writing,
   moving, or reviewing code. Use when changing the backend, frontend, Prisma
-  schema, tests, configuration, modules, audit, auth, or anything the .ai
+  schema, tests, configuration, modules, audit, auth, or anything the .harness
   guides cover (architecture, code style, principles, git).
 ---
 
 # Engineering guidelines
 
-The rules live in `.ai/`. Read them before changing code. Do not restate them in the change.
+The rules live in `.harness/`. Read them before changing code. Do not restate them in the change.
 
 ## Before editing
 
-1. Read `.ai/index.md`.
-2. Read `.ai/principles.md`.
-3. Read the guide the index names for this change, and only if that file exists. Architecture decides where code goes. Code style decides how it looks.
+1. Read `.harness/index.md`.
+2. Read `.harness/principles.md`.
+3. Read the guide the index names for this change, and any skill it lists for the tool you use. Architecture decides where code goes. Code style decides how it looks.
 4. When a rule does not fit, follow its intent and say so in the reply.
 
 ## Where code goes

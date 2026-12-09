@@ -15,6 +15,12 @@ const UserSchema = z.object({
 
 export class UserDto extends createZodDto(UserSchema) {}
 
+export class RenameUserDto extends createZodDto(
+  z.object({
+    name: z.string().meta({ description: 'Display name.' }),
+  }),
+) {}
+
 export class UserIdParamsDto extends createZodDto(
   z.object({
     id: z.string().min(1),

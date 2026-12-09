@@ -11,6 +11,7 @@ export class ListUsersUseCase {
 
   async execute(): Promise<UserDto[]> {
     const users = await this.users.findAll();
+
     return users.map(toUserDto);
   }
 }

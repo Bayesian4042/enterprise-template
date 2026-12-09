@@ -20,9 +20,7 @@ export class GetUserUseCase {
   ) {}
 
   async execute(actor: AuthUser, userId: string): Promise<UserDto> {
-    const ability = this.abilities.createFor(actor);
-
-    if (ability.cannot('read', subject('User', { id: userId }))) {
+    if (!this.canRead(actor, userId)) {
       throw new ForbiddenException();
     }
 
@@ -33,5 +31,11 @@ export class GetUserUseCase {
     }
 
     return toUserDto(user);
+  }
+
+  private canRead(actor: AuthUser, userId: string): boolean {
+    const ability = this.abilities.createFor(actor);
+
+    return ability.can('read', subject('User', { id: userId }));
   }
 }

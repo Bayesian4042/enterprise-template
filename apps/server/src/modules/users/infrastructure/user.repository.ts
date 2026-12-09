@@ -19,4 +19,13 @@ export class UserRepository {
 
     return records.map((record) => User.from(record));
   }
+
+  async save(user: User): Promise<User> {
+    const record = await this.prisma.client.user.update({
+      where: { id: user.id },
+      data: { name: user.name },
+    });
+
+    return User.from(record);
+  }
 }

@@ -12,6 +12,12 @@ updates:
         patterns: ['*']
         update-types: [minor, patch]
 
+  - package-ecosystem: docker
+    directories: [/apps/server, /apps/web]
+    schedule:
+      interval: weekly
+      timezone: Asia/Kolkata
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

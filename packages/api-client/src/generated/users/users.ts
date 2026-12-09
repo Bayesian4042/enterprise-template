@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 import type {
+  RenameUserDto,
   UserDto
 } from '.././model';
 
@@ -46,6 +47,28 @@ export const usersMe = async ( options?: RequestInit): Promise<UserDto> => {
     method: 'GET'
     
     
+  }
+);}
+  
+
+export const getUsersRenameUrl = (id: string,) => {
+
+
+  
+
+  return `/api/users/${id}`
+}
+
+export const usersRename = async (id: string,
+    renameUserDto: RenameUserDto, options?: RequestInit): Promise<UserDto> => {
+  
+  return customFetch<UserDto>(getUsersRenameUrl(id),
+  {      
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      renameUserDto,)
   }
 );}
   

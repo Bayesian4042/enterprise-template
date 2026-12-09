@@ -15,6 +15,7 @@ export * from './healthReady200';
 export * from './healthReady200Status';
 export * from './healthReady503';
 export * from './healthReady503Status';
+export * from './renameUserDto';
 export * from './terminusHealthCheckResult';
 export * from './terminusHealthCheckResultDetails';
 export * from './terminusHealthCheckResultError';
