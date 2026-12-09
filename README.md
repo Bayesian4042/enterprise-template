@@ -25,7 +25,8 @@ Starting point for internal business apps. NestJS API, Next.js web app, PostgreS
 
 ### Compliance
 
-- [x] A request log for every call, with a request id (Pino)
+- [x] A request log for every API call, with a request id (Pino)
+- [ ] A logger in the web app
 - [x] Passwords, tokens, cookies and auth headers redacted from logs
 - [x] An audit row for who did what: actor, action, outcome, target, IP, user agent and the same request id
 - [x] Sign-in, sign-up, session and user changes recorded from Better Auth
@@ -50,17 +51,19 @@ Starting point for internal business apps. NestJS API, Next.js web app, PostgreS
 - [x] The server does not import `@repo/api-client`
 - [x] Errors use one shape: `statusCode`, `message`, `requestId`
 
-### Authentication
+### Authentication and Authorization
 
-- [x] Microsoft Entra ID sign-in through Better Auth
+- [x] Microsoft login through Entra ID and Better Auth
 - [x] Email and password sign-in in development only
 - [x] Roles `admin` and `user`, checked with CASL
+- [x] Two-factor authentication on the API
+- [ ] A web flow to enroll in two-factor and enter the code
 
 ### Domain
 
 - [x] `User` entity, with the name rule on `changeName()`
 - [x] `UserRepositoryPort`, implemented by Prisma
-- [x] No value object yet
+- [ ] A value object, such as `UserName`
 
 ### Web
 
@@ -73,6 +76,8 @@ Starting point for internal business apps. NestJS API, Next.js web app, PostgreS
 - [x] A port is tested with an in-memory fake, imported with `@test/`
 - [x] `pnpm test` is the same command CI runs
 - [x] React Doctor comments on web changes in a pull request and does not block it
+- [ ] End-to-end tests in `test/e2e/`, run with `pnpm test:e2e`
+- [ ] Integration tests against a real database
 
 ### DevOps
 
@@ -87,6 +92,9 @@ Starting point for internal business apps. NestJS API, Next.js web app, PostgreS
 - [x] A Dockerfile for the API and one for the web app
 - [x] Health checks at `/api/health/live` and `/api/health/ready`
 - [x] Migrations run with `pnpm db:deploy` before rollout, not on container start
+- [ ] A workflow that deploys the images after CI
+- [ ] SonarQube runs in CI
+- [ ] CI uploads its reports to Heizen Studio
 
 ## Project structure
 
