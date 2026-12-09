@@ -3,51 +3,17 @@ import {
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
+import { admin, member } from '@test/modules/users/auth-users.js';
+import { InMemoryUserRepository } from '@test/modules/users/in-memory-user.repository.js';
 import type { MockInstance } from 'vitest';
-import { User } from '@/modules/users/domain/user.js';
+import { User } from '@/modules/users/domain/user.entity.js';
 import { UserRepositoryPort } from '@/modules/users/ports/user.repository.port.js';
 import { RenameUserUseCase } from '@/modules/users/services/use-cases/rename-user.use-case.js';
-import type { AuthUser } from '@/shared/auth/auth-user.js';
 import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
 import type { Email } from '@/shared/notifications/domain/email.js';
 import { EmailQueuePort } from '@/shared/notifications/ports/email-queue.port.js';
 import { NotificationsService } from '@/shared/notifications/services/notifications.service.js';
 import { QueueEmailUseCase } from '@/shared/notifications/services/use-cases/queue-email.use-case.js';
-
-const member: AuthUser = {
-  id: 'u1',
-  email: 'member@example.com',
-  name: 'Member',
-  role: 'user',
-};
-const admin: AuthUser = {
-  id: 'a1',
-  email: 'admin@example.com',
-  name: 'Admin',
-  role: 'admin',
-};
-
-class InMemoryUserRepository extends UserRepositoryPort {
-  private readonly rows: Map<string, User>;
-
-  constructor(users: User[]) {
-    super();
-    this.rows = new Map(users.map((user) => [user.id, user]));
-  }
-
-  async findById(id: string): Promise<User | null> {
-    return this.rows.get(id) ?? null;
-  }
-
-  async findAll(): Promise<User[]> {
-    return [...this.rows.values()];
-  }
-
-  async save(user: User): Promise<User> {
-    this.rows.set(user.id, user);
-    return user;
-  }
-}
 
 class InMemoryEmailQueue extends EmailQueuePort {
   readonly emails: Email[] = [];

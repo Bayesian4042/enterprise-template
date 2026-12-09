@@ -101,7 +101,7 @@ Use cases depend on what they need, not on the tool that provides it.
 
 ```
 modules/users/
-  domain/user.ts                       # Entity and rules
+  domain/user.entity.ts                # Entity and rules
   ports/user.repository.port.ts        # Port: abstract class UserRepositoryPort
   infrastructure/user.repository.ts    # Adapter: UserRepository implements the port with Prisma
   users.module.ts                      # { provide: UserRepositoryPort, useClass: UserRepository }

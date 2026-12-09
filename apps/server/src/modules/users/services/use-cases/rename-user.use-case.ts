@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { subject } from '@repo/authz';
-import { User } from '@/modules/users/domain/user.js';
+import { User } from '@/modules/users/domain/user.entity.js';
 import { InvalidUserNameError } from '@/modules/users/exception/invalid-user-name.exception.js';
 import { UserRepositoryPort } from '@/modules/users/ports/user.repository.port.js';
 import {

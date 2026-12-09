@@ -34,7 +34,7 @@
             "patterns": [
               {
                 "group": ["./*", "../*"],
-                "message": "Import from src with the @/ alias, like '@/modules/users/domain/user.js'. See .harness/backend-server/architecture.md."
+                "message": "Import from src with the @/ alias, like '@/modules/users/domain/user.entity.js'. See .harness/backend-server/architecture.md."
               },
               {
                 "group": [

@@ -75,7 +75,7 @@ test/                           # One folder per kind of test
 
 - **Unit tests live in `test/unit/`, mirroring `src/`** — The test for `src/modules/users/services/use-cases/get-user.use-case.ts` is `test/unit/modules/users/services/use-cases/get-user.use-case.spec.ts`. Never put specs inside `src/`.
 - **Test use cases, not the service** — Use cases hold the logic. The service only delegates, so it needs no test of its own.
-- **Import code under test with `@/`** — Same as source code: `import { GetUserUseCase } from '@/modules/users/services/use-cases/get-user.use-case.js'`.
+- **Import code under test with `@/`** — Same as source code: `import { GetUserUseCase } from '@/modules/users/services/use-cases/get-user.use-case.js'`. A fake shared by several specs lives beside them and is imported with `@test/`, which points at `test/unit/`.
 - **Each kind of test has its own folder and command** — Unit tests end in `.spec.ts` and run with `pnpm test`. End-to-end tests go in `test/e2e/`, end in `.e2e-spec.ts` and run with `pnpm test:e2e`. Tests against a real database go in `test/integration/` when they arrive.
 
 ## Imports

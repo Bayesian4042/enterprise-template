@@ -16,7 +16,7 @@ A name says what the code does in the business's words. A reader should not need
 - **Don't repeat what the context says** — Inside `GetUserUseCase`, `canRead` is enough. Not `userCanReadUser`.
 - **Repositories use storage verbs** — `findById`, `findAll`, `save`. Not the tool and not one field.
 - **Errors name the broken rule** — `InvalidUserNameError`, not `UserError`.
-- **Files end in their kind** — `*.use-case.ts`, `*.repository.ts`, `*.dto.ts`, `*.exception.ts`, `*.filter.ts`, `*.interface.ts`.
+- **Files end in their kind** — `*.entity.ts`, `*.use-case.ts`, `*.repository.ts`, `*.dto.ts`, `*.exception.ts`, `*.filter.ts`, `*.interface.ts`. An entity file is `user.entity.ts`; the class stays `User`. A plain type with no identity and no rules, such as `Email`, keeps its name.
 
 ## Formatting
 

@@ -1,7 +1,7 @@
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 import { ROLES } from '@repo/authz/roles';
-import type { User } from '@/modules/users/domain/user.js';
+import type { User } from '@/modules/users/domain/user.entity.js';
 
 const UserSchema = z.object({
   id: z.string().meta({ description: 'User id.' }),

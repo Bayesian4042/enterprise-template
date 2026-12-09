@@ -1,4 +1,4 @@
-import { User } from '@/modules/users/domain/user.js';
+import { User } from '@/modules/users/domain/user.entity.js';
 import { InvalidUserNameError } from '@/modules/users/exception/invalid-user-name.exception.js';
 
 describe('User.changeName', () => {

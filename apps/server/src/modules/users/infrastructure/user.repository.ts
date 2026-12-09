@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { User } from '@/modules/users/domain/user.js';
+import { User } from '@/modules/users/domain/user.entity.js';
 import type { UserRepositoryPort } from '@/modules/users/ports/user.repository.port.js';
 import { PrismaService } from '@/shared/database/prisma.service.js';
 
