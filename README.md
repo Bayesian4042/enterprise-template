@@ -11,7 +11,84 @@ Starting point for internal business apps. NestJS API, Next.js web app, PostgreS
 - **Lint and format** — Oxlint, Prettier, Secretlint, Lefthook git hooks
 - **Repo** — pnpm 12 workspaces, Turborepo 2, TypeScript 6, Vitest 4
 
-## Layout
+## What's included
+
+### Security
+
+- [x] A session on every route, unless the route is marked `@Public()`
+- [x] Permissions defined once in `@repo/authz` and enforced by the API
+- [x] Zod validation on every body, query and route param
+- [x] CSRF origin check and rate limits
+- [x] Secretlint on every commit; secrets stay in `.env`
+- [x] OSV-Scanner and `pnpm audit` in CI, Dependabot weekly
+- [x] A threat model in the PR for a new route, integration or kind of data (STRIDE)
+
+### Compliance
+
+- [x] A request log for every call, with a request id (Pino)
+- [x] Passwords, tokens, cookies and auth headers redacted from logs
+- [x] An audit row for who did what: actor, action, outcome, target, IP, user agent and the same request id
+- [x] Sign-in, sign-up, session and user changes recorded from Better Auth
+- [x] Errors return that request id, not the internal message
+- [x] The audit table is append-only, and a row outlives the user it mentions
+- [x] No secrets in audit metadata, emails or queue jobs
+
+### Architecture
+
+- [x] One module per business area: controller, service, use cases, domain
+- [x] Ports and adapters for the database, email and the queue
+- [x] Shared tools: auth, database, audit, feature flags, notifications, queue
+- [x] Guidelines in [`.harness/`](.harness/index.md)
+
+### API contracts
+
+- [x] The server owns every HTTP shape, as a Zod DTO
+- [x] `@ZodResponse` writes those shapes into `apps/server/openapi.json`
+- [x] `pnpm openapi:generate` builds the typed fetch client in `@repo/api-client`
+- [x] CI fails if the committed spec or client is out of date
+- [x] The web app maps a DTO to a feature type inside `api/` only
+- [x] The server does not import `@repo/api-client`
+- [x] Errors use one shape: `statusCode`, `message`, `requestId`
+
+### Authentication
+
+- [x] Microsoft Entra ID sign-in through Better Auth
+- [x] Email and password sign-in in development only
+- [x] Roles `admin` and `user`, checked with CASL
+
+### Domain
+
+- [x] `User` entity, with the name rule on `changeName()`
+- [x] `UserRepositoryPort`, implemented by Prisma
+- [x] No value object yet
+
+### Web
+
+- [x] Next.js app, signed-in routes, feature-flag admin page
+
+### Testing
+
+- [x] Vitest unit tests in `test/unit/`, mirroring `src/`
+- [x] Use cases are tested; the service only delegates
+- [x] A port is tested with an in-memory fake, imported with `@test/`
+- [x] `pnpm test` is the same command CI runs
+- [x] React Doctor comments on web changes in a pull request and does not block it
+
+### DevOps
+
+- [x] GitHub Actions on every pull request and push to `main`
+- [x] CI runs Secretlint, `pnpm audit`, lint, format, types, unit tests and the build
+- [x] CI fails when `openapi.json` or `@repo/api-client` is stale
+- [x] CI starts a Redis service container
+- [x] OSV-Scanner checks the lockfile and both images, including a weekly run
+- [x] A pull request fails only when OSV finds a new vulnerability
+- [x] Lefthook runs Secretlint, lint and format before a commit
+- [x] Actions are pinned to a commit SHA
+- [x] A Dockerfile for the API and one for the web app
+- [x] Health checks at `/api/health/live` and `/api/health/ready`
+- [x] Migrations run with `pnpm db:deploy` before rollout, not on container start
+
+## Project structure
 
 ```
 apps/
@@ -72,14 +149,6 @@ docker build -f apps/web/Dockerfile --build-arg NEXT_PUBLIC_API_URL=https://api.
 - **Web** — one image per environment; `NEXT_PUBLIC_API_URL` is fixed at build time. Port 3001.
 - **Migrations** — run `pnpm db:deploy` once before rolling out, not on container start.
 - **Health** — `GET /api/health/live` and `/api/health/ready` on the server.
-
-## How it is built
-
-- One module per business area in `apps/server/src/modules`: controller, service, use cases, domain
-- Every route needs a session unless marked `@Public()`
-- Permissions defined once in `@repo/authz`; the API enforces them
-- Errors return one shape: `statusCode`, `message`, `requestId`
-- Web app calls the API through `@repo/api-client`; sign-in goes through Better Auth
 
 ## Domain
 
