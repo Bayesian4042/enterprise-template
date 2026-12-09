@@ -41,5 +41,6 @@ Rules that keep users, data and the supply chain safe. They apply to the server 
 
 - **Run as `node`, never root** — The last stage sets `USER node`.
 - **Ship only what runs** — Multi-stage builds; no source, dev tools or `.env` files in the final image. `.dockerignore` keeps secrets out of the build context.
+- **No install scripts in images** — Every `npm` and `pnpm` install uses `--ignore-scripts`. The one exception is pnpm's own installer, run by name, because it sets up the pnpm binary.
 - **Pin the base image by digest** — Dependabot bumps it weekly.
 - **No secrets in build args** — Build args stay in the image history. Secrets come from the platform at runtime.
