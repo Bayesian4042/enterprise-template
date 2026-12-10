@@ -4,7 +4,7 @@ import type { LoggerService } from '@nestjs/common';
 import type { RequestHandler } from 'express';
 import { pino, type Logger } from 'pino';
 import { pinoHttp } from 'pino-http';
-import type { AppConfig } from '@/config/configuration.js';
+import type { AppConfig } from '@/config/app.config.js';
 import {
   currentRequestContext,
   runInRequestContext,
@@ -25,9 +25,7 @@ const REDACTED_PATHS = [
 
 const REQUEST_ID = /^[\w-]{1,128}$/;
 
-export function createRootLogger(
-  app: Pick<AppConfig['app'], 'env' | 'logLevel'>,
-) {
+export function createRootLogger(app: Pick<AppConfig, 'env' | 'logLevel'>) {
   return pino({
     level: app.logLevel,
     redact: { paths: REDACTED_PATHS, censor: '[redacted]' },

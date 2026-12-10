@@ -3,13 +3,14 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { admin, twoFactor } from 'better-auth/plugins';
 import type { PrismaClient } from '@repo/database';
 import { isEnabledForEnv } from '@repo/flags';
-import type { AppConfig } from '@/config/configuration.js';
+import type { NodeEnv } from '@/config/env.validation.js';
 import { createAuthAuditHooks } from '@/shared/audit/controllers/auth-audit.hooks.js';
 import type { AuditService } from '@/shared/audit/services/audit.service.js';
+import type { AuthConfig } from '@/shared/auth/config/auth.config.js';
 
 export const AUTH = Symbol('Auth');
 
-type AuthSettings = AppConfig['auth'] & Pick<AppConfig['app'], 'env'>;
+type AuthSettings = AuthConfig & { env: NodeEnv };
 
 const MINUTE = 60;
 const DAY = 24 * 60 * MINUTE;

@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { databaseConfig } from '@/shared/database/config/database.config.js';
 import { PrismaService } from '@/shared/database/prisma.service.js';
 
 @Module({
+  imports: [ConfigModule.forFeature(databaseConfig)],
   providers: [PrismaService],
   exports: [PrismaService],
 })

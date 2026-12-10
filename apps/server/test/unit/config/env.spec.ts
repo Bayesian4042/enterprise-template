@@ -1,5 +1,9 @@
-import { toAppConfig } from '@/config/configuration.js';
-import { validateEnv } from '@/config/env.js';
+import { appConfig } from '@/config/app.config.js';
+import { loadEnv, validateEnv } from '@/config/env.validation.js';
+import { authConfig } from '@/shared/auth/config/auth.config.js';
+import { databaseConfig } from '@/shared/database/config/database.config.js';
+import { notificationsConfig } from '@/shared/notifications/notifications.config.js';
+import { queueConfig } from '@/shared/queue/config/queue.config.js';
 
 const valid = {
   DATABASE_URL: 'postgresql://user:password@localhost:5432/app',
@@ -41,36 +45,38 @@ describe('validateEnv', () => {
     });
   });
 
-  it('groups a valid environment into application config', () => {
-    expect(
-      toAppConfig(
-        validateEnv({
-          ...valid,
-          TRUSTED_ORIGINS: 'http://localhost:3001',
-        }),
-      ),
-    ).toEqual({
-      app: { env: 'development', port: 3000, logLevel: 'info' },
-      database: { url: valid.DATABASE_URL },
-      auth: {
-        secret: valid.BETTER_AUTH_SECRET,
-        url: valid.BETTER_AUTH_URL,
-        trustedOrigins: ['http://localhost:3001'],
-        trustedProxies: [],
-        disableSignUp: false,
-        microsoft: {
-          clientId: valid.MICROSOFT_CLIENT_ID,
-          clientSecret: valid.MICROSOFT_CLIENT_SECRET,
-          tenantId: valid.MICROSOFT_TENANT_ID,
-        },
-      },
-      queue: { redisUrl: valid.REDIS_URL },
-      notifications: { azure: undefined },
+  it('registers the global app settings and each module namespace', () => {
+    loadEnv({
+      ...valid,
+      TRUSTED_ORIGINS: 'http://localhost:3001',
     });
+
+    expect(appConfig()).toEqual({
+      env: 'development',
+      port: 3000,
+      logLevel: 'info',
+    });
+    expect(databaseConfig()).toEqual({ url: valid.DATABASE_URL });
+    expect(authConfig()).toEqual({
+      secret: valid.BETTER_AUTH_SECRET,
+      url: valid.BETTER_AUTH_URL,
+      trustedOrigins: ['http://localhost:3001'],
+      trustedProxies: [],
+      disableSignUp: false,
+      microsoft: {
+        clientId: valid.MICROSOFT_CLIENT_ID,
+        clientSecret: valid.MICROSOFT_CLIENT_SECRET,
+        tenantId: valid.MICROSOFT_TENANT_ID,
+      },
+    });
+    expect(queueConfig()).toEqual({ redisUrl: valid.REDIS_URL });
+    expect(notificationsConfig()).toEqual({ azure: undefined });
   });
 
   it('accepts a complete production environment', () => {
-    expect(toAppConfig(validateEnv(production)).notifications).toEqual({
+    loadEnv(production);
+
+    expect(notificationsConfig()).toEqual({
       azure: {
         connectionString: production.AZURE_COMMUNICATION_CONNECTION_STRING,
         from: production.EMAIL_FROM,
@@ -104,6 +110,17 @@ describe('validateEnv', () => {
     expect(() =>
       validateEnv({ PORT: 'abc', BETTER_AUTH_SECRET: 'short' })).toThrow(
       /PORT must be a positive integer[\s\S]*DATABASE_URL is required[\s\S]*BETTER_AUTH_URL is required[\s\S]*at least 32 characters/,
+    );
+  });
+
+  it('lists a field error and a production rule together', () => {
+    expect(() =>
+      validateEnv({
+        ...production,
+        PORT: 'abc',
+        REDIS_URL: 'redis://cache.example.com:6379',
+      })).toThrow(
+      /PORT must be a positive integer[\s\S]*REDIS_URL must use rediss:\/\//,
     );
   });
 });

@@ -1,8 +1,6 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import type { MockInstance } from 'vitest';
 import { flagCatalog } from '@repo/flags';
-import type { AppConfig } from '@/config/configuration.js';
 import {
   FeatureFlagRepositoryPort,
   type StoredFlag,
@@ -30,9 +28,7 @@ describe('flag catalog', () => {
 });
 
 function configFor(env: 'development' | 'test' | 'production') {
-  return {
-    get: () => ({ env }),
-  } as unknown as ConfigService<AppConfig, true>;
+  return { env };
 }
 
 class InMemoryFeatureFlagRepository extends FeatureFlagRepositoryPort {

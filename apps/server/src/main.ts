@@ -6,9 +6,10 @@ import { toNodeHandler } from 'better-auth/node';
 import type { Express } from 'express';
 import helmet from 'helmet';
 import { AppModule } from '@/app.module.js';
-import type { AppConfig } from '@/config/configuration.js';
+import type { AppConfig } from '@/config/app.config.js';
 import { createOpenApiDocument } from '@/openapi/create-document.js';
 import { AUTH, type Auth } from '@/shared/auth/auth.js';
+import type { AuthConfig } from '@/shared/auth/config/auth.config.js';
 import {
   AppLogger,
   createRootLogger,
@@ -55,6 +56,11 @@ async function bootstrap() {
   }
 
   await app.listen(settings.app.port);
+
+  logger.info(
+    { env: settings.app.env, port: settings.app.port },
+    'application started',
+  );
 }
 
 function createApplication() {
@@ -66,11 +72,11 @@ function createApplication() {
 }
 
 function readSettings(app: NestExpressApplication) {
-  const config = app.get<ConfigService<AppConfig, true>>(ConfigService);
+  const config = app.get(ConfigService);
 
   return {
-    app: config.get('app', { infer: true }),
-    auth: config.get('auth', { infer: true }),
+    app: config.getOrThrow<AppConfig>('app'),
+    auth: config.getOrThrow<AuthConfig>('auth'),
   };
 }
 

@@ -1,21 +1,20 @@
-import { Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { Inject, Injectable } from '@nestjs/common';
 import { flagByKey, FLAGS, isEnabledForEnv, type FlagName } from '@repo/flags';
-import type { AppConfig } from '@/config/configuration.js';
+import { appConfig, type AppConfig } from '@/config/app.config.js';
 import { FeatureFlagRepositoryPort } from '@/shared/feature-flags/ports/feature-flag.repository.port.js';
 
 @Injectable()
 export class EvaluateFeatureFlagUseCase {
   constructor(
     private readonly flags: FeatureFlagRepositoryPort,
-    private readonly config: ConfigService<AppConfig, true>,
+    @Inject(appConfig.KEY) private readonly app: Pick<AppConfig, 'env'>,
   ) {}
 
   async execute(name: FlagName): Promise<boolean> {
     const defined = flagByKey(FLAGS[name].key);
 
     if (defined?.environments) {
-      return isEnabledForEnv(name, this.config.get('app', { infer: true }).env);
+      return isEnabledForEnv(name, this.app.env);
     }
 
     const stored = await this.flags.findByKey(FLAGS[name].key);

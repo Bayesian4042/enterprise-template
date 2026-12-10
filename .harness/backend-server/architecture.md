@@ -54,8 +54,8 @@ src/
 │       │   └── auth-audit.hooks.ts      # createAuthAuditHooks: records sign-ins, sessions and user changes
 │       └── listeners/audit.listener.ts  # Handles `audit.recorded`: logs it and saves it
 ├── config/                     # Overall app settings. Not a shared tool and not a business module
-│   ├── env.ts                  # Validates every environment variable
-│   └── configuration.ts        # AppConfig the app reads: app, database, auth
+│   ├── app.config.ts           # registerAs('app'): env, port, log level
+│   └── env.validation.ts       # Each variable once, then the rules that read several
 ├── health/                     # Process probes. Not a business module, and nothing else imports it
 │   ├── health.module.ts
 │   └── health.controller.ts    # GET /api/health/live and GET /api/health/ready
@@ -111,7 +111,7 @@ test/                           # One folder per kind of test
 ## Configuration
 
 - **Config sits beside the app** — `src/config/` is overall process settings, like `health/` and `openapi/`. It is not a shared tool and not a business module.
-- **Configuration is validated at startup** — `config/env.ts` checks every environment variable and lists every problem. `configuration.ts` turns that into `AppConfig`, grouped as `app`, `database` and `auth`. `AppModule` registers it, because modules inject `ConfigService` while the app is being constructed. Read `config.get('auth', { infer: true })`, never `process.env`.
+- **Configuration is validated at startup** — `AppModule` loads `.env.development` or `.env.test` for those modes, and `.env` otherwise. A variable already set in the shell wins over the file. `loadEnv` checks every environment variable in `config/env.validation.ts` and lists every problem. The global `app` namespace is registered there. Database, auth, queue and notifications each register their own namespace with `ConfigModule.forFeature`, reading that same validated environment. Read the namespace, never `process.env`.
 
 ## Feature flags
 
