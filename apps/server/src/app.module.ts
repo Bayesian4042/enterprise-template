@@ -4,7 +4,7 @@ import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ZodSerializerInterceptor } from 'nestjs-zod';
 import { appConfig, configEnvFile } from '@/config/app.config.js';
-import { loadEnv } from '@/config/env.js';
+import { loadEnv } from '@/config/env.validation.js';
 import { HealthModule } from '@/health/health.module.js';
 import { UsersModule } from '@/modules/users/users.module.js';
 import { AuditModule } from '@/shared/audit/audit.module.js';

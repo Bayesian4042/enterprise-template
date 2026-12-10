@@ -1,5 +1,9 @@
 import { registerAs } from '@nestjs/config';
-import { currentEnv, type LogLevel, type NodeEnv } from '@/config/env.js';
+import {
+  currentEnv,
+  type LogLevel,
+  type NodeEnv,
+} from '@/config/env.validation.js';
 
 export interface AppConfig {
   env: NodeEnv;

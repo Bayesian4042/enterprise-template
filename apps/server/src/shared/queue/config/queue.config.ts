@@ -1,5 +1,5 @@
 import { registerAs } from '@nestjs/config';
-import { currentEnv } from '@/config/env.js';
+import { currentEnv } from '@/config/env.validation.js';
 
 export interface QueueConfig {
   redisUrl: string;

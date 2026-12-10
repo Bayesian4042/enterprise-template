@@ -3,7 +3,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { admin, twoFactor } from 'better-auth/plugins';
 import type { PrismaClient } from '@repo/database';
 import { isEnabledForEnv } from '@repo/flags';
-import type { NodeEnv } from '@/config/env.js';
+import type { NodeEnv } from '@/config/env.validation.js';
 import { createAuthAuditHooks } from '@/shared/audit/controllers/auth-audit.hooks.js';
 import type { AuditService } from '@/shared/audit/services/audit.service.js';
 import type { AuthConfig } from '@/shared/auth/config/auth.config.js';

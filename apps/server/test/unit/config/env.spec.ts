@@ -1,5 +1,5 @@
 import { appConfig } from '@/config/app.config.js';
-import { loadEnv, validateEnv } from '@/config/env.js';
+import { loadEnv, validateEnv } from '@/config/env.validation.js';
 import { authConfig } from '@/shared/auth/config/auth.config.js';
 import { databaseConfig } from '@/shared/database/config/database.config.js';
 import { notificationsConfig } from '@/shared/notifications/notifications.config.js';
