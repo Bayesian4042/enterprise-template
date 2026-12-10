@@ -1,14 +1,18 @@
 import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import type { AppConfig } from '@/config/app.config.js';
+import { ConfigModule } from '@nestjs/config';
+import {
+  queueConfig,
+  type QueueConfig,
+} from '@/shared/queue/config/queue.config.js';
 
 @Module({
   imports: [
     BullModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService<AppConfig, true>) => ({
-        connection: { url: config.get('queue.redisUrl', { infer: true }) },
+      imports: [ConfigModule.forFeature(queueConfig)],
+      inject: [queueConfig.KEY],
+      useFactory: (queue: QueueConfig) => ({
+        connection: { url: queue.redisUrl },
         defaultJobOptions: {
           attempts: 5,
           backoff: { type: 'exponential', delay: 10_000 },

@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
-import type { AppConfig } from '@/config/app.config.js';
+import { appConfig, type AppConfig } from '@/config/app.config.js';
 import { AuditService } from '@/shared/audit/services/audit.service.js';
 import { AUTH, createAuth } from '@/shared/auth/auth.js';
+import {
+  authConfig,
+  type AuthConfig,
+} from '@/shared/auth/config/auth.config.js';
 import { AuthGuard } from '@/shared/auth/guards/auth.guard.js';
 import { PoliciesGuard } from '@/shared/auth/guards/policies.guard.js';
 import { AbilityFactory } from '@/shared/auth/policies/ability.factory.js';
@@ -11,21 +15,17 @@ import { PrismaModule } from '@/shared/database/prisma.module.js';
 import { PrismaService } from '@/shared/database/prisma.service.js';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, ConfigModule.forFeature(authConfig)],
   providers: [
     {
       provide: AUTH,
-      inject: [PrismaService, ConfigService, AuditService],
+      inject: [PrismaService, appConfig.KEY, authConfig.KEY, AuditService],
       useFactory: (
         prisma: PrismaService,
-        config: ConfigService<AppConfig, true>,
+        app: AppConfig,
+        auth: AuthConfig,
         audit: AuditService,
-      ) => {
-        const app = config.get('app', { infer: true });
-        const auth = config.get('auth', { infer: true });
-
-        return createAuth(prisma.client, { env: app.env, ...auth }, { audit });
-      },
+      ) => createAuth(prisma.client, { env: app.env, ...auth }, { audit }),
     },
     AbilityFactory,
     { provide: APP_GUARD, useClass: AuthGuard },

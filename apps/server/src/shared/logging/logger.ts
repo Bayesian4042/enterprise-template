@@ -25,9 +25,7 @@ const REDACTED_PATHS = [
 
 const REQUEST_ID = /^[\w-]{1,128}$/;
 
-export function createRootLogger(
-  app: Pick<AppConfig['app'], 'env' | 'logLevel'>,
-) {
+export function createRootLogger(app: Pick<AppConfig, 'env' | 'logLevel'>) {
   return pino({
     level: app.logLevel,
     redact: { paths: REDACTED_PATHS, censor: '[redacted]' },

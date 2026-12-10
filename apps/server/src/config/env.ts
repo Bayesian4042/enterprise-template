@@ -9,6 +9,22 @@ export {
   type NodeEnv,
 } from '@/config/env.schema.js';
 
+let validated: Env | undefined;
+
+export function loadEnv(raw: Record<string, unknown>): Env {
+  validated = validateEnv(raw);
+
+  return validated;
+}
+
+export function currentEnv(): Env {
+  if (!validated) {
+    throw new Error('Environment has not been validated');
+  }
+
+  return validated;
+}
+
 export function validateEnv(raw: Record<string, unknown>): Env {
   const parsed = EnvSchema.safeParse(raw);
   const problems = parsed.success

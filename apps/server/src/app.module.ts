@@ -3,7 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ZodSerializerInterceptor } from 'nestjs-zod';
-import { configEnvFile, loadConfig } from '@/config/app.config.js';
+import { appConfig, configEnvFile } from '@/config/app.config.js';
+import { loadEnv } from '@/config/env.js';
 import { HealthModule } from '@/health/health.module.js';
 import { UsersModule } from '@/modules/users/users.module.js';
 import { AuditModule } from '@/shared/audit/audit.module.js';
@@ -20,7 +21,8 @@ import { AppValidationPipe } from '@/shared/validation/app-validation.pipe.js';
       isGlobal: true,
       cache: true,
       envFilePath: configEnvFile(process.env['NODE_ENV']),
-      validate: (raw: Record<string, unknown>) => loadConfig(raw),
+      load: [appConfig],
+      validate: (raw: Record<string, unknown>) => loadEnv(raw),
     }),
     EventEmitterModule.forRoot(),
     QueueModule,
