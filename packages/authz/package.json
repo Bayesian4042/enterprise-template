@@ -30,6 +30,6 @@
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "oxlint": "1.95.0",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   }
 }
