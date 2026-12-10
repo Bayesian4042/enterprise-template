@@ -4,7 +4,7 @@ import type { LoggerService } from '@nestjs/common';
 import type { RequestHandler } from 'express';
 import { pino, type Logger } from 'pino';
 import { pinoHttp } from 'pino-http';
-import type { AppConfig } from '@/config/configuration.js';
+import type { AppConfig } from '@/config/app.config.js';
 import {
   currentRequestContext,
   runInRequestContext,

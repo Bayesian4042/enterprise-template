@@ -1,4 +1,9 @@
-import type { Env, LogLevel, NodeEnv } from '@/config/env.js';
+import {
+  validateEnv,
+  type Env,
+  type LogLevel,
+  type NodeEnv,
+} from '@/config/env.js';
 
 export interface AppConfig {
   app: {
@@ -30,6 +35,18 @@ export interface AppConfig {
       from: string;
     };
   };
+}
+
+export function configEnvFile(nodeEnv: string | undefined): string {
+  if (nodeEnv === 'development' || nodeEnv === 'test') {
+    return `.env.${nodeEnv}`;
+  }
+
+  return '.env';
+}
+
+export function loadConfig(raw: Record<string, unknown>): AppConfig {
+  return toAppConfig(validateEnv(raw));
 }
 
 export function toAppConfig(env: Env): AppConfig {

@@ -6,7 +6,7 @@ import { toNodeHandler } from 'better-auth/node';
 import type { Express } from 'express';
 import helmet from 'helmet';
 import { AppModule } from '@/app.module.js';
-import type { AppConfig } from '@/config/configuration.js';
+import type { AppConfig } from '@/config/app.config.js';
 import { createOpenApiDocument } from '@/openapi/create-document.js';
 import { AUTH, type Auth } from '@/shared/auth/auth.js';
 import {
@@ -55,6 +55,11 @@ async function bootstrap() {
   }
 
   await app.listen(settings.app.port);
+
+  logger.info(
+    { env: settings.app.env, port: settings.app.port },
+    'application started',
+  );
 }
 
 function createApplication() {

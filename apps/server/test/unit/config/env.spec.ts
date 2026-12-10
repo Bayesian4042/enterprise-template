@@ -1,4 +1,4 @@
-import { toAppConfig } from '@/config/configuration.js';
+import { toAppConfig } from '@/config/app.config.js';
 import { validateEnv } from '@/config/env.js';
 
 const valid = {
@@ -104,6 +104,17 @@ describe('validateEnv', () => {
     expect(() =>
       validateEnv({ PORT: 'abc', BETTER_AUTH_SECRET: 'short' })).toThrow(
       /PORT must be a positive integer[\s\S]*DATABASE_URL is required[\s\S]*BETTER_AUTH_URL is required[\s\S]*at least 32 characters/,
+    );
+  });
+
+  it('lists a field error and a production rule together', () => {
+    expect(() =>
+      validateEnv({
+        ...production,
+        PORT: 'abc',
+        REDIS_URL: 'redis://cache.example.com:6379',
+      })).toThrow(
+      /PORT must be a positive integer[\s\S]*REDIS_URL must use rediss:\/\//,
     );
   });
 });

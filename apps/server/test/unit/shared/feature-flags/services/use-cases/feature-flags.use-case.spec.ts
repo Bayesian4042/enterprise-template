@@ -2,7 +2,7 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { MockInstance } from 'vitest';
 import { flagCatalog } from '@repo/flags';
-import type { AppConfig } from '@/config/configuration.js';
+import type { AppConfig } from '@/config/app.config.js';
 import {
   FeatureFlagRepositoryPort,
   type StoredFlag,

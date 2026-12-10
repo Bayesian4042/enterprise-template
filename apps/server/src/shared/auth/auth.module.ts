@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
-import type { AppConfig } from '@/config/configuration.js';
+import type { AppConfig } from '@/config/app.config.js';
 import { AuditService } from '@/shared/audit/services/audit.service.js';
 import { AUTH, createAuth } from '@/shared/auth/auth.js';
 import { AuthGuard } from '@/shared/auth/guards/auth.guard.js';

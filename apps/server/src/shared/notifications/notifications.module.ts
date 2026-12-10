@@ -1,7 +1,7 @@
 import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { AppConfig } from '@/config/configuration.js';
+import type { AppConfig } from '@/config/app.config.js';
 import { AzureEmailSender } from '@/shared/notifications/infrastructure/azure-email.sender.js';
 import {
   EMAIL_QUEUE,
