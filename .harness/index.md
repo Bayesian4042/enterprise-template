@@ -43,7 +43,8 @@ A rule for the whole repo sits at the top. A rule for one app goes in that app's
 
 ## Web
 
-| Guide                                              | Read it when                                 |
-| -------------------------------------------------- | -------------------------------------------- |
-| [Architecture](frontend-web/architecture.md)       | Layout, sign-in and flags in the Next.js app |
-| [React Doctor](frontend-web/react-doctor/SKILL.md) | Finishing or fixing React code (agent skill) |
+| Guide                                              | Read it when                                              |
+| -------------------------------------------------- | --------------------------------------------------------- |
+| [Architecture](frontend-web/architecture.md)       | Layout, components, sign-in and flags in the Next.js app  |
+| [Code style](frontend-web/code-style.md)           | Writing React: logic out of JSX, branches, props, styling |
+| [React Doctor](frontend-web/react-doctor/SKILL.md) | Finishing or fixing React code (agent skill)              |

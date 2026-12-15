@@ -1,0 +1,225 @@
+// Delivery records. Money is integer paise. Dates without time are stored as DATE.
+
+model Workspace {
+  id        String    @id @default(cuid())
+  name      String
+  createdAt DateTime  @default(now())
+  people    Person[]
+  roles     DeliveryRole[]
+  clients   Client[]
+  projects  Project[]
+
+  @@map("workspace")
+}
+
+// A configurable role. Labels and capabilities are workspace data; the server
+// checks capabilities, never labels. `key` stays stable when a role is renamed.
+model DeliveryRole {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  key          String
+  label        String
+  side         String    @default("internal")
+  capabilities String[]
+  position     Int       @default(0)
+
+  @@unique([workspaceId, key])
+  @@map("deliveryRole")
+}
+
+// A named person in a workspace. `userId` links a sign-in identity; the role is never inferred from it.
+model Person {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  userId      String?
+  name        String
+  role        String
+  side        String    @default("internal")
+  // Client-side people belong to one client and see only its projects.
+  clientId    String?
+  client      Client?   @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  @@map("person")
+}
+
+// An account: the client organisation behind one or more projects.
+model Client {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  name        String
+  // The internal person who owns the relationship, usually the sales lead.
+  ownerId     String?
+  createdAt   DateTime  @default(now())
+  projects    Project[]
+  people      Person[]
+
+  @@map("client")
+}
+
+model Project {
+  id             String          @id @default(cuid())
+  workspaceId    String
+  workspace      Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  clientId       String
+  client         Client          @relation(fields: [clientId], references: [id])
+  code           String
+  name           String
+  stage          String
+  leadId         String
+  startDate      DateTime        @db.Date
+  hoursPerWeek   Int
+  costRatePaise  BigInt
+  targetMarginBp Int
+  createdAt      DateTime        @default(now())
+  baselines      Baseline[]
+  workPackages   WorkPackage[]
+  milestones     Milestone[]
+  gates          QualityGate[]
+  changes        ChangeRequest[]
+
+  @@unique([workspaceId, code])
+  @@map("project")
+}
+
+// Append-only. The highest version is the approved baseline.
+model Baseline {
+  id                String   @id @default(cuid())
+  projectId         String
+  project           Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  version           Int
+  hours             Int
+  costPaise         BigInt
+  contractPaise     BigInt
+  finishDate        DateTime @db.Date
+  reason            String
+  changeId          String?
+  createdByPersonId String?
+  createdAt         DateTime @default(now())
+
+  @@unique([projectId, version])
+  @@map("baseline")
+}
+
+model WorkPackage {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  code        String
+  title       String
+  deliverable String
+  hours       Int
+  hoursSpent  Int      @default(0)
+  status      String
+  optional    Boolean  @default(false)
+  phase       Int      @default(1)
+  ownerId     String?
+  dependsOn   String[]
+
+  @@unique([projectId, code])
+  @@map("workPackage")
+}
+
+model Milestone {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  dueDate   DateTime @db.Date
+  ownerId   String
+  evidence  String
+  done      Boolean  @default(false)
+
+  @@map("milestone")
+}
+
+model QualityGate {
+  id            String          @id @default(cuid())
+  projectId     String
+  project       Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name          String
+  unit          String
+  total         Int
+  passed        Int
+  sourceVersion String
+  syncedAt      DateTime
+  ownerId       String
+  exceptions    GateException[]
+
+  @@map("qualityGate")
+}
+
+model GateException {
+  id      String      @id @default(cuid())
+  gateId  String
+  gate    QualityGate @relation(fields: [gateId], references: [id], onDelete: Cascade)
+  label   String
+  count   Int
+  ownerId String
+
+  @@map("gateException")
+}
+
+model ChangeRequest {
+  id              String        @id @default(cuid())
+  projectId       String
+  project         Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  code            String
+  title           String
+  request         String
+  rationale       String
+  source          String
+  requesterId     String
+  estimatorId     String
+  extraHours      Int
+  scopeClause     String
+  classification  String
+  state           String        @default("open")
+  proposedOption  String?
+  proposalVersion Int           @default(0)
+  baselineVersion Int?
+  frozenComparison  Json?
+  createdAt       DateTime      @default(now())
+  approvals       Approval[]
+  events          ChangeEvent[]
+
+  @@unique([projectId, code])
+  @@map("changeRequest")
+}
+
+// A decision tied to one exact proposal version. A newer proposal makes older approvals stale.
+model Approval {
+  id              String        @id @default(cuid())
+  changeId        String
+  change          ChangeRequest @relation(fields: [changeId], references: [id], onDelete: Cascade)
+  proposalVersion Int
+  step            String
+  personId        String
+  roleLabel       String    @default("")
+  decision        String
+  reason          String?
+  createdAt       DateTime      @default(now())
+
+  @@unique([changeId, proposalVersion, step])
+  @@map("approval")
+}
+
+// Append-only decision log.
+model ChangeEvent {
+  id              String        @id @default(cuid())
+  changeId        String
+  change          ChangeRequest @relation(fields: [changeId], references: [id], onDelete: Cascade)
+  personId        String
+  action          String
+  detail          String
+  proposalVersion Int
+  createdAt       DateTime      @default(now())
+
+  @@index([changeId, createdAt])
+  @@map("changeEvent")
+}

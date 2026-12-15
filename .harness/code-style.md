@@ -5,6 +5,7 @@ How code looks. The same rules apply to the server and the web app.
 ## Quality
 
 - **Keep the code pristine** — Minimal, concise, and modular. No comment that restates the code. A comment stays only for a constraint or a contract the names cannot carry, such as a Zod field description published into OpenAPI.
+- **No doc comments by default** — Don't add JSDoc or TSDoc (`/** ... */`) to functions, components, props or types. Names and types already say what they take and return. Write one only when a generated contract publishes it, such as OpenAPI, or when a caller must know a constraint the signature can't show.
 
 ## Naming
 

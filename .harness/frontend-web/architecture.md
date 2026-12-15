@@ -12,6 +12,27 @@ How the Next.js app is organised, and how a page decides whether the caller is s
 - **Routes stay thin** — A page in `src/app/` renders a feature. It does not fetch or hold rules.
 - **The app group is signed in** — Pages under `src/app/(authenticated)/` require a session. `/login` is the only page that does not.
 
+## Components
+
+- **Containers fetch, components render** — A container calls the hooks and passes plain values down. A component only renders its props. Oxlint blocks hooks, queries and the API client in `components/`.
+- **Name a file after what it draws** — `project-row.tsx`, `workspace-greeting.tsx`. Not by size or kind, such as `atoms/`, `molecules/` or `ui/`.
+- **One file per part of the screen** — A feature's `components/` stays flat. A small piece used only in that file stays at the bottom of it, unexported.
+- **A large component becomes a folder** — When a file passes about 300 lines, or a piece has its own state or events, make a folder with the same name. The main file keeps that name, and each piece gets its own file.
+
+  ```
+  components/project-list/
+    project-list.tsx        the component the rest of the feature uses
+    project-toolbar.tsx
+    project-table.tsx
+    project-row.tsx
+    project-list.utils.ts   pure helpers: grouping, sorting, matching
+  ```
+
+- **Only the main file leaves the folder** — Other files are internal. The feature's `index.ts` is the only public entry point, so a component folder has no `index.ts` of its own.
+- **Pure logic goes in `*.utils.ts`** — Grouping, sorting and filtering sit beside the component that uses them. A business rule the whole feature shares goes in `model/`.
+- **Shared once a second feature needs it** — Move a piece to `src/shared/components/` then, not before. A feature never imports another feature's `components/`.
+- **Import with the `@/` alias** — Also inside a component folder: `@/features/projects/components/project-list/project-row`.
+
 ## Authentication
 
 - **The proxy is the gate** — `src/proxy.ts` runs before a page renders. It asks the API `GET /api/auth/get-session`, forwarding the request cookie. No session redirects to `/login?from=<path>`. A session on `/login` redirects back to `from`.
