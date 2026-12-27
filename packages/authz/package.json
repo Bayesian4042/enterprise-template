@@ -21,7 +21,7 @@
     "build": "tsc",
     "check-types": "tsc --noEmit",
     "dev": "tsc --watch --preserveWatchOutput",
-    "lint": "oxlint src --max-warnings 0"
+    "lint": "oxlint --type-aware src --max-warnings 0"
   },
   "dependencies": {
     "@casl/ability": "7.1.3"
@@ -30,6 +30,7 @@
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "6.0.3"
   }
 }

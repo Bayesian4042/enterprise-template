@@ -4,8 +4,8 @@ import type { Logger } from 'pino';
 export interface RequestContext {
   logger?: Logger;
   requestId: string;
-  ipAddress?: string;
-  userAgent?: string;
+  ipAddress?: string | undefined;
+  userAgent?: string | undefined;
 }
 
 const storage = new AsyncLocalStorage<RequestContext>();

@@ -19,7 +19,7 @@ const email: Email = {
 };
 
 class RecordingEmailSender extends EmailSenderPort {
-  readonly sent: { email: Email; requestId?: string }[] = [];
+  readonly sent: { email: Email; requestId?: string | undefined }[] = [];
 
   async send(delivered: Email): Promise<void> {
     this.sent.push({

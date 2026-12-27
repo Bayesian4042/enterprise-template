@@ -27,8 +27,8 @@ export interface Env {
   MICROSOFT_CLIENT_SECRET: string;
   MICROSOFT_TENANT_ID: string;
   REDIS_URL: string;
-  AZURE_COMMUNICATION_CONNECTION_STRING?: string;
-  EMAIL_FROM?: string;
+  AZURE_COMMUNICATION_CONNECTION_STRING?: string | undefined;
+  EMAIL_FROM?: string | undefined;
 }
 
 const SECURE_SSL_MODES = ['require', 'verify-ca', 'verify-full'];

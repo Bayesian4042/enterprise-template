@@ -8,17 +8,17 @@ export interface AuditEntry {
   /** @default 'success' */
   outcome?: AuditOutcome;
   /** User who did it, when known. */
-  actorId?: string;
+  actorId?: string | undefined;
   /** Record it happened to. */
-  target?: { type: string; id?: string };
+  target?: { type: string; id?: string | undefined } | undefined;
   /** Extra detail. Never put passwords, tokens or other secrets here. */
   metadata?: Record<string, unknown>;
 }
 
 export interface AuditEvent extends AuditEntry {
   outcome: AuditOutcome;
-  requestId?: string;
-  ipAddress?: string;
-  userAgent?: string;
+  requestId?: string | undefined;
+  ipAddress?: string | undefined;
+  userAgent?: string | undefined;
   occurredAt: Date;
 }

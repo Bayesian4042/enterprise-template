@@ -7,7 +7,7 @@
     "build": "next build",
     "check-types": "next typegen && tsc --noEmit",
     "dev": "next dev --port 3001",
-    "lint": "oxlint --max-warnings 0",
+    "lint": "oxlint --type-aware --max-warnings 0",
     "react-doctor": "react-doctor",
     "start": "next start"
   },
@@ -32,6 +32,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "postcss": "8.5.32",
     "react-doctor": "0.9.23",
     "tailwindcss": "4.3.3",

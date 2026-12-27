@@ -76,7 +76,7 @@ describe('GlobalExceptionFilter', () => {
       message: 'Internal server error',
       requestId: 'req-2',
     });
-    expect(error).toHaveBeenCalledWith({ err: expect.any(Error) });
+    expect(error).toHaveBeenCalledWith({ err: expect.any(Error) as Error });
     expect(JSON.stringify(json.mock.calls)).not.toContain('password=secret');
   });
 });

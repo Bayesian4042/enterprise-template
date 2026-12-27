@@ -12,6 +12,9 @@
     "check-types": {
       "dependsOn": ["db:generate"]
     },
+    "lint": {
+      "dependsOn": ["db:generate"]
+    },
     "db:migrate": {
       "cache": false,
       "env": ["DATABASE_URL"]

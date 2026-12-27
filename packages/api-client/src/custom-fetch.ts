@@ -3,7 +3,7 @@ type ClientConfig = {
   credentials?: RequestCredentials;
 };
 
-let config: ClientConfig = {
+let config: Required<ClientConfig> = {
   baseUrl: '',
   credentials: 'include',
 };

@@ -25,10 +25,12 @@ export interface AppConfig {
     redisUrl: string;
   };
   notifications: {
-    azure?: {
-      connectionString: string;
-      from: string;
-    };
+    azure?:
+      | {
+          connectionString: string;
+          from: string;
+        }
+      | undefined;
   };
 }
 

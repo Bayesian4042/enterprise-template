@@ -13,13 +13,15 @@ export class AuditRepository implements AuditRepositoryPort {
       data: {
         action: event.action,
         outcome: event.outcome,
-        actorId: event.actorId,
-        targetType: event.target?.type,
-        targetId: event.target?.id,
-        metadata: event.metadata as Prisma.InputJsonValue | undefined,
-        requestId: event.requestId,
-        ipAddress: event.ipAddress,
-        userAgent: event.userAgent,
+        actorId: event.actorId ?? null,
+        targetType: event.target?.type ?? null,
+        targetId: event.target?.id ?? null,
+        ...(event.metadata
+          ? { metadata: event.metadata as Prisma.InputJsonValue }
+          : {}),
+        requestId: event.requestId ?? null,
+        ipAddress: event.ipAddress ?? null,
+        userAgent: event.userAgent ?? null,
         createdAt: event.occurredAt,
       },
     });

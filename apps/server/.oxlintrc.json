@@ -2,7 +2,6 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": ["./node_modules/@repo/oxlint-config/base.json"],
   "rules": {
-    "typescript/no-explicit-any": "off",
     "typescript/no-floating-promises": "error",
     "no-restricted-imports": [
       "error",

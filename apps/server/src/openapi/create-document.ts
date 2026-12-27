@@ -38,8 +38,10 @@ function preferInputSchemaNames(doc: OpenAPIObject): OpenAPIObject {
     const outputRef = `#/components/schemas/${name}`;
     const baseRef = `#/components/schemas/${base}`;
 
-    if (!schemas[base]) {
-      schemas[base] = schemas[name];
+    const schema = schemas[name];
+
+    if (schema && !schemas[base]) {
+      schemas[base] = schema;
     }
 
     delete schemas[name];

@@ -41,6 +41,14 @@ Starting point for internal business apps. NestJS API, Next.js web app, PostgreS
 - [x] Shared tools: auth, database, audit, feature flags, notifications, queue
 - [x] Guidelines in [`.harness/`](.harness/index.md)
 
+### Type safety
+
+- [x] TypeScript `strict` in every app and package, including `strictNullChecks`, `noImplicitAny` and `strictBindCallApply`
+- [x] `noUncheckedIndexedAccess`: an array or record lookup can be `undefined`
+- [x] `exactOptionalPropertyTypes`: an optional field is left out, not set to `undefined`, unless its type allows it
+- [x] Oxlint rejects explicit `any`, unsafe use of `any` values, non-null assertions (`!`) and unnecessary type assertions
+- [x] CI type-checks and lints every app and package, including the server's tests
+
 ### API contracts
 
 - [x] The server owns every HTTP shape, as a Zod DTO
@@ -137,7 +145,9 @@ The API will not start without the Microsoft values. In development, email and p
 
 - `pnpm dev` — run the API and web app
 - `pnpm build` — build everything
-- `pnpm lint` / `pnpm check-types` / `pnpm format`
+- `pnpm lint` — Oxlint with type-aware rules; builds the shared packages first
+- `pnpm check-types` — type-check every app and package
+- `pnpm format` — format with Prettier
 - `pnpm test` — server tests
 - `pnpm db:migrate` — create and apply a migration
 - `pnpm db:deploy` — apply pending migrations
