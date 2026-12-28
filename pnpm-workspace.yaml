@@ -4,6 +4,14 @@ packages:
 
 minimumReleaseAge: 1440
 
+overrides:
+  '@nestjs/mau>undici': ^6.29.1
+  'external-editor>tmp': ^0.2.6
+  '@prisma/config>effect': ^3.22.1
+  'prisma>mysql2': ^3.25.0
+  '@nestjs/cli>minimatch': ^11.0.10
+  'typedoc>minimatch': ^11.0.10
+
 allowBuilds:
   '@parcel/watcher': true
   '@scarf/scarf': false
